@@ -478,12 +478,12 @@ export const site: SiteContent = {
   intro:
     "I bridge strategic business thinking with technical execution to design, build, and scale products people love.",
   bio:
-    "I'm a product builder first, business student second. Over the past year I took Junbi from a blank repo to 4,000+ active users across 50+ universities on a $30 budget — writing the go-to-market plan and the code that shipped it. I'm studying Business Strategic Management with a Product Management emphasis at BYU Marriott, but most of what I know came from doing: founding three bootstrapped e-commerce brands, leading regional volunteer training for 80+ peers in Sapporo, Japan, and running video production for events with a U.S. senator. I'm drawn to the seam between strategy and execution — the GTM plan and the ad campaign, the user interview and the pull request — and I'm looking for a product management role where I can keep working both sides at once.",
+    "I'm a product builder first, business student second. Over the past year I took Junbi from a blank repo to 5,000+ active users across 150+ universities on a $30 budget — writing the go-to-market plan and the code that shipped it. I'm studying Business Strategic Management with a Product Management emphasis at BYU Marriott, but most of what I know came from doing: founding three bootstrapped e-commerce brands, leading regional volunteer training for 80+ peers in Sapporo, Japan, and running video production for events with a U.S. senator. I'm drawn to the seam between strategy and execution — the GTM plan and the ad campaign, the user interview and the pull request — and I'm looking for a product management role where I can keep working both sides at once.",
   about: {
     subheading: "Product builder at the intersection of strategy and execution.",
     title: "About me",
     paragraphs: [
-      "I build products from the first user problem through launch and iteration. At BYU, I took Junbi from a blank repo to 4,400+ active users across 100+ universities, while building the product and testing a go-to-market strategy on a $30 marketing budget.",
+      "I build products from the first user problem through launch and iteration. At BYU, I took Junbi from a blank repo to 5,000+ active users across 150+ universities, while building the product and testing a go-to-market strategy on a $30 marketing budget.",
       "I’m studying Business Strategic Management with a Product Management emphasis at BYU Marriott. Outside the classroom, I’ve built bootstrapped businesses, led regional volunteer training for 80+ peers in Japan, and run photography and videography production for events with U.S. senators. I’m looking for a product management role where I can connect customer needs, business strategy, and hands-on execution.",
     ],
     educationLabel: "Academic background",
@@ -696,6 +696,7 @@ export const site: SiteContent = {
   heroSlideOrder: [
     "intro",
     "junbi",
+    "animated-shorts",
     "side-projects",
     "bookends",
     "creatives",
@@ -724,9 +725,9 @@ export const site: SiteContent = {
   ],
 
   stats: [
-    { value: "4,400+", label: "Junbi active users" },
-    { value: "100+", label: "Universities reached" },
-    { value: "170K+", label: "Organic video views" },
+    { value: "5,000+", label: "Junbi active users" },
+    { value: "150+", label: "Universities reached" },
+    { value: "9M+", label: "Organic video views" },
     { value: "$0.05", label: "Customer acquisition cost" },
   ],
 
@@ -747,7 +748,7 @@ export const site: SiteContent = {
       oneLiner:
         "AI-powered study-podcast platform converting notes and materials into custom audio lessons.",
       description:
-        "I solo-built Junbi, a platform that turns notes and flashcards into podcasts students can use while walking, commuting, or working out. Reached 4,400+ active users, 800+ registered accounts, and students at 100+ universities on a $30 budget.",
+        "I solo-built Junbi, a platform that turns notes and flashcards into podcasts students can use while walking, commuting, or working out. Reached 5,000+ active users, 900+ registered accounts, and students at 150+ universities on a $30 budget.",
       problem:
         "Most study tools assume students are sitting at a desk with their eyes on a screen. I saw an opportunity to make review useful during commutes.",
       whatIBuilt:
@@ -756,9 +757,9 @@ export const site: SiteContent = {
       client: "BYU Sandbox startup incubator",
       date: "January 2026–Present",
       metrics: [
-        "4,000+ Active Users",
-        "700+ Registered Accounts",
-        "50+ Universities Reached",
+        "5,000+ Active Users",
+        "900+ Registered Accounts",
+        "150+ Universities Reached",
         "$0.05 CAC",
         "$30 Marketing Budget",
         "$500 Local Grant",
@@ -770,6 +771,45 @@ export const site: SiteContent = {
       tags: ["AI Audio", "Full Stack", "Product Strategy", "iOS & Web"],
       background: "#f9fafb",
       accent: "#1bd3a9",
+    },
+    {
+      slug: "animated-shorts",
+      name: "Animated Shorts",
+      featured: false,
+      oneLiner:
+        "Two AI-animated short-form video channels I write, produce, and grow — 8.8M+ views and 527K shares in under four weeks.",
+      description:
+        "I run Market Lore (animated stories on the business strategy behind famous brands) and a comedy series of deadpan how-to videos built to be sent to a friend. I script every video, voice it with AI, render it in code, and A/B test hooks before scaling the winner.",
+      problem:
+        "Short-form video is a crowded feed. I wanted to see if a solo creator could use AI tools and a data-driven testing loop to reach a mass audience fast.",
+      whatIBuilt:
+        "A repeatable production pipeline (script → AI voice → code-rendered animation → hook testing → cross-posting) and two channels publishing about one video a day each.",
+      role: "Creator, Writer & Producer",
+      client: "Independent — Market Lore & a comedy series",
+      date: "November 2026–Present",
+      metrics: [
+        "8.8M+ Views",
+        "527K+ Shares",
+        "2,800+ Followers",
+        "2.8M Views on One Reel",
+        "26 Days Since Launch",
+      ],
+      techStack: [
+        "Claude",
+        "Remotion",
+        "ElevenLabs",
+        "Instagram Trial Reels",
+        "Windsor.ai Analytics",
+      ],
+      url: "https://www.instagram.com/market.lore/",
+      secondaryLinks: [
+        { label: "TikTok", url: "https://www.tiktok.com/@market_lore" },
+      ],
+      image: "/projects/animated/card.jpg",
+      video: "/projects/animated/hero-loop.mp4",
+      tags: ["AI Animation", "Content Growth", "A/B Testing", "Storytelling"],
+      background: "#fbf4ec",
+      accent: "#c4502f",
     },
     {
       slug: "side-projects",
@@ -939,15 +979,15 @@ export const site: SiteContent = {
           blocks: [
             {
               body: [
-                "Junbi reached 4,400+ active users, 800+ registered accounts, and students at 100+ universities off of only $30 of marketing.",
+                "Junbi reached 5,000+ active users, 900+ registered accounts, and students at 150+ universities off of only $30 of marketing.",
                 "I brought on a collaborator to lead campus distribution, and helped secure a $500 local grant.",
               ],
             },
           ],
           stats: [
-            { value: "4,000+", label: "Active users" },
-            { value: "700+", label: "Registered accounts" },
-            { value: "50+", label: "Universities reached" },
+            { value: "5,000+", label: "Active users" },
+            { value: "900+", label: "Registered accounts" },
+            { value: "150+", label: "Universities reached" },
             { value: "$0.05", label: "Cost per acquisition" },
             { value: "$30", label: "Marketing budget" },
             { value: "$500", label: "Local grant" },
@@ -974,6 +1014,154 @@ export const site: SiteContent = {
             "Distribution is part of the product. A focused $30 campaign taught me how much reach shapes whether a product gets used.",
             "Treat low signups as feedback. A failed launch gave me a clear reason to test a different approach.",
             "Bring in the right collaborator. Sharing ownership of distribution gave me more room to build.",
+          ],
+        },
+      ],
+      closing: caseStudyClosing,
+    },
+    {
+      slug: "animated-shorts",
+      eyebrow: "Case Study",
+      tagline:
+        "Treating short-form video like a product: ship daily, test hooks, follow the data.",
+      aboutTitle: "",
+      about: [
+        "I started two animated channels to learn what makes people stop scrolling — and what makes them hit share.",
+        "Market Lore tells the strategy behind brands everyone knows. The comedy series is a deadpan how-to series made to be sent to a friend.",
+      ],
+      meta: [
+        { label: "Role", value: "Creator, Writer & Producer" },
+        { label: "Channels", value: "Market Lore · a comedy series" },
+        { label: "Dates", value: "November 2026–Present" },
+      ],
+      liveLabel: "Watch on Instagram ↗",
+      sections: [
+        {
+          number: "01",
+          title: "Two channels, two jobs",
+          blocks: [
+            {
+              body: [
+                "Market Lore is built for retention: a famous name in the first three seconds, then the strategy behind it.",
+                "The comedy series is built for shares: 30-second how-to videos about simple things everyone knows how to do but doesn't, captioned \"Send this to…\".",
+              ],
+            },
+          ],
+          media: {
+            src: "/projects/animated/channels.jpg",
+            caption: "Frames from Market Lore (left) and the comedy series (right).",
+            placeholderLabel: "[IMAGE PLACEHOLDER]",
+            placeholderNote: "Channel frames.",
+            aspectRatio: "2000 / 1300",
+          },
+        },
+        {
+          number: "02",
+          title: "Building the pipeline",
+          blocks: [
+            {
+              body: [
+                "I built a workflow with Claude that takes an idea to a finished video: I write and approve the script, generate the voice in ElevenLabs, and the animation is rendered in code with Remotion.",
+                "That brought production down to about one video a day per channel, solo.",
+              ],
+            },
+          ],
+          media: {
+            src: "/projects/animated/pipeline.png",
+            caption:
+              "Idea → script → voice → animate → test hooks → scale, with daily analytics feeding the next idea.",
+            size: "compact",
+            placeholderLabel: "[IMAGE PLACEHOLDER]",
+            placeholderNote: "Pipeline diagram.",
+            aspectRatio: "2000 / 760",
+          },
+        },
+        {
+          number: "03",
+          title: "A/B testing the first three seconds",
+          blocks: [
+            {
+              body: [
+                "Every video gets 3–5 different openings posted as Instagram trial reels. After a day, the best hook goes to TikTok and YouTube.",
+                "Same Pocari Sweat video, three openings: a \"Why would anyone…?\" question got 5.9K views, a straight statement got 97K, and \"Would you drink an IV?\" got 1.3M.",
+                "The lesson held across videos: open on something surprising and concrete, not a generic question.",
+              ],
+            },
+          ],
+          media: {
+            src: "/projects/animated/hook-test.jpg",
+            caption: "One video, three hooks: 5.9K vs. 97K vs. 1.3M views.",
+            placeholderLabel: "[IMAGE PLACEHOLDER]",
+            placeholderNote: "Hook test.",
+            aspectRatio: "2000 / 1440",
+          },
+        },
+        {
+          number: "04",
+          title: "Following the data to Japan",
+          blocks: [
+            {
+              body: [
+                "My first general-marketing videos got 500–2,500 views. Then 7-Eleven (112K) and Lawson (85K) broke out, and the comments were full of people who loved Japanese convenience stores.",
+                "I leaned all the way in. The next wave — Pocari Sweat, Uniqlo, Don Quijote — reached 1.3M, 850K, and 558K views.",
+              ],
+            },
+          ],
+          media: {
+            src: "/projects/animated/famichiki-reel.mp4",
+            poster: "/projects/animated/famichiki-reel-poster.jpg",
+            caption: "\"Why you can't buy a Famichiki in America\" — Market Lore.",
+            size: "compact",
+            placeholderLabel: "[VIDEO PLACEHOLDER]",
+            placeholderNote: "Market Lore reel.",
+            aspectRatio: "720 / 1280",
+          },
+        },
+        {
+          number: "05",
+          title: "Designing for the share button",
+          blocks: [
+            {
+              body: [
+                "I launched the comedy series specifically to test shareability. It works: 11% of its viewers share a video, versus 1.6% on Market Lore.",
+                "One 30-second video about replying to a friend's reels hit 2.8M views and 345K shares — roughly one in eight viewers sent it to someone.",
+              ],
+            },
+          ],
+          media: {
+            src: "/projects/animated/reels-reel.mp4",
+            poster: "/projects/animated/reels-reel-poster.jpg",
+            caption: "A clip from the comedy series.",
+            size: "compact",
+            placeholderLabel: "[VIDEO PLACEHOLDER]",
+            placeholderNote: "Comedy series reel.",
+            aspectRatio: "720 / 1280",
+          },
+        },
+        {
+          number: "06",
+          title: "Results in the first 26 days",
+          blocks: [
+            { body: ["Instagram and TikTok, November 11 – December 6, 2026."] },
+          ],
+          stats: [
+            { value: "8.8M+", label: "Views" },
+            { value: "527K+", label: "Shares" },
+            { value: "2,800+", label: "Followers" },
+            { value: "2.8M", label: "Views on one reel" },
+            { value: "11%", label: "Comedy series share rate" },
+            { value: "~1/day", label: "Videos per channel" },
+          ],
+        },
+        {
+          number: "07",
+          title: "What I learned",
+          blocks: [],
+          lessons: [
+            "Test before you scale. Trial reels let me pick the winning hook with real data instead of guessing.",
+            "Recognition stops the scroll. A name people already know in the first three seconds beats a clever question.",
+            "Listen to the comments. Viewers told me what they wanted next, and those videos became my best performers.",
+            "Optimize for the metric you want. Building the comedy series around sharing made it spread 7x more per view.",
           ],
         },
       ],
@@ -1197,8 +1385,20 @@ export const site: SiteContent = {
       endDate: "Present",
       bullets: [
         "Conceived, designed, and built an AI study-podcast platform from the ground up, owning product strategy, full-stack engineering, AI pipeline, database, authentication, and deployment using Vercel, Cursor, Xcode, SQL, and Supabase.",
-        "Ran a targeted campus marketing campaign, turning 20 hours and a $30 budget into 4,000+ active users and 700+ registered accounts across 50+ universities with a $0.05 CAC.",
+        "Ran a targeted campus marketing campaign, turning 20 hours and a $30 budget into 5,000+ active users and 900+ registered accounts across 150+ universities with a $0.05 CAC.",
         "Secured $2,500 in institutional funding and pitched a product partnership and acquisition directly to Quizlet’s CFO.",
+      ],
+    },
+    {
+      company: "AI Foundry, DVL Group",
+      role: "Product Management Intern",
+      location: "Provo, UT",
+      startDate: "Oct 2026",
+      endDate: "Present",
+      bullets: [
+        "Mapped the end-to-end order lifecycle across sales, coordinators, and vendor systems, surfacing gaps in ship-date tracking and billing handoffs.",
+        "Designed and led user interviews with order coordinators and sales reps to validate pain points in order management workflows.",
+        "Synthesized interview findings into prioritized product requirements and worked with the engineering lead to scope features.",
       ],
     },
     {
