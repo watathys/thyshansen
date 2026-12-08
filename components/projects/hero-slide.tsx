@@ -37,6 +37,8 @@ export interface HeroSlideData {
   image?: string;
   /** How `image` fills its frame (`Project.imageFit`); defaults to `cover`. */
   imageFit?: ImageFit;
+  /** Fill behind the image on its hero media card; defaults to white. */
+  cardBackground?: string;
   /** Optional looping video snippet; falls back to `image` in the media stage. */
   video?: string;
   hasImage: boolean;

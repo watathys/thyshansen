@@ -79,6 +79,16 @@ export interface ProjectLink {
 export interface HeroInfoCard {
   /** Small tracked label shown above the title, e.g. "About Me". */
   eyebrow: string;
+  /**
+   * How the card's image fills its homepage hero card; defaults to
+   * `"cover"`. `"contain"` shows the whole image, leaving white space.
+   */
+  heroImageFit?: ImageFit;
+  /**
+   * Fill behind the image on its homepage hero card (visible around a
+   * `"contain"` image); defaults to white.
+   */
+  heroCardBackground?: string;
   /** Primary headline for the card (optional, defaults to preset title). */
   title?: string;
   /** Short paragraph shown under the title. */
@@ -156,6 +166,11 @@ export interface Project {
    * would crop).
    */
   imageFit?: ImageFit;
+  /**
+   * Overrides `imageFit` for the homepage hero card only (image or video),
+   * e.g. `"contain"` to show a shot whole there while other pages crop it.
+   */
+  heroImageFit?: ImageFit;
   tags: string[];
   /** If true, rendered as a larger featured card at the top of Selected Work. */
   featured?: boolean;
@@ -518,6 +533,7 @@ export const site: SiteContent = {
       "Business strategy student at BYU who builds and ships products — focused on product management, full-stack prototyping, and zero-to-one ventures.",
     ctaLabel: "About Me",
     href: "/about",
+    heroImageFit: "contain",
     background: "#f1e9da",
     accent: "#a78f6a",
   },
@@ -528,6 +544,8 @@ export const site: SiteContent = {
       "Photography and videography from travel, product launches, and campus productions.",
     ctaLabel: "View Photos & Videos",
     href: "/gallery",
+    heroImageFit: "contain",
+    heroCardBackground: "#000000",
     background: "#f0e5cf",
     accent: "#7d6038",
   },
@@ -807,6 +825,7 @@ export const site: SiteContent = {
       ],
       image: "/projects/animated/card.jpg",
       video: "/projects/animated/hero-loop.mp4",
+      heroImageFit: "contain",
       tags: ["AI Animation", "Content Growth", "A/B Testing", "Storytelling"],
       background: "#fbf4ec",
       accent: "#c4502f",

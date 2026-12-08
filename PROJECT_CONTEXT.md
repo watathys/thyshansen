@@ -92,21 +92,30 @@ component or page file.
   is throttled so a fast flick can't skip slides, and `MotionConfig
   reducedMotion="user"` keeps it accessible. Everywhere else motion stays
   native-CSS (scroll-snap, CSS transitions, `IntersectionObserver`) — no
-  WebGL/Three.js. The hero's right-hand media column is a single continuous
-  3D track: cards live in one `flex-col` (fixed `3rem` gap) inside a
-  `perspective: 1200px` viewport, and the whole track is skewed with a
-  `rotateX/rotateY/rotateZ` tilt + translated vertically in one rigid
-  `preserve-3d` transform (see `HeroMediaStage`) — flat on touch /
-  reduced-motion / < lg.
-- **Page-load preloader** (`components/preloader/`): a single Framer Motion
-  timeline — dark intro (outlined name that fills, media cards
-  resolving from skeletons) → slate-teal curtain wipe (`clip-path`) → unfurl
-  that reveals the hero, whose own entrance is gated on the `onReveal`
-  callback. Plays on full loads/reloads only (module flag, not on client
-  navigation), is skipped for reduced motion, fast-forwards on click /
-  Escape / Enter, and ends inert (`pointer-events: none`, `visibility:
-  hidden`) before unmounting. Copy lives in `site.preloader`; colors are
-  the `--preloader` / `--curtain` tokens.
+  WebGL/Three.js. The hero's media column is one rigid column of wide
+  (1366:844, 46vw) square-cornered cards posed in CSS 3D to reproduce a
+  WebGL scene: camera FOV/distance → `perspective`, and named poses
+  (`loading`, `rest`, `flat`) applied as translate + rotateZ → rotateY →
+  rotateX on nested elements. All numbers live in
+  `components/projects/hero-media-geometry.ts`, in scene units converted
+  from the measured viewport. Each card's outline is clipped to the scene's
+  slight bend (`bentCardClipPath`). Off-focus cards are greyscale +
+  translucent. `heroImageFit` (on a project or hero info card) overrides the
+  image fit for the homepage card only.
+  Desktop (lg+) only; below that the stacked mobile layout is used.
+- **Page-load preloader** (`components/preloader/`): a dark layer that sits
+  *between* the hero's text/background and its media cards (`z-15`), so the
+  cards are never covered. Timeline: the outlined name (top-left) fills
+  bottom → top in lockstep with a left-edge load bar, while the hero's own
+  cards run an intro conveyor (`HeroMediaStage`'s `intro` stage: steeper
+  skew, grey skeletons, a glide from decorative lead clones up to slide 0).
+  Then the layer is clipped away left → right, uncovering the hero, while the
+  cards settle into place. The stage (`pending → load → reveal → done`) lives
+  in `HeroSlider`; slide navigation and the header (`html[data-intro]`) wait
+  for the reveal. Plays on full loads/reloads only (module flag, not on
+  client navigation), is skipped for reduced motion, and fast-forwards on
+  click / Escape / Enter. Copy lives in `site.preloader`; the backdrop is the
+  `--preloader` token and the name/bar use the first slide's accent.
 - **Accessible & fast by default**: semantic HTML, real `<Image>` for
   photos, keyboard-operable custom controls (e.g. the pagination rail),
   and contrast-checked color pairings (see the palette above) — no

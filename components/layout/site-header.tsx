@@ -24,7 +24,7 @@ export function SiteHeader() {
   const navLinks = onToriiPage ? [] : site.navLinks;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40">
+    <header data-site-header className="fixed inset-x-0 top-0 z-40">
       <Container className="flex h-16 items-center justify-between">
         <Link
           href="/#top"

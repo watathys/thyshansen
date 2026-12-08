@@ -2,14 +2,22 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  MotionConfig,
+  useMotionValue,
+} from "framer-motion";
 import { site } from "@/content/site";
 import {
   HeroSlidePanel,
   HERO_EASE,
   type HeroSlideData,
 } from "@/components/projects/hero-slide";
-import { HeroMediaStage } from "@/components/projects/hero-media-stage";
+import {
+  HeroMediaStage,
+  type IntroStage,
+} from "@/components/projects/hero-media-stage";
 import { CaseStudyOverlay } from "@/components/projects/case-study-overlay";
 import { MobileHeroSlides } from "@/components/projects/hero-slide-mobile";
 import { QuickNavigator } from "@/components/projects/quick-navigator";
@@ -60,10 +68,20 @@ export function HeroSlider({ slides }: { slides: HeroSlideData[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [inView, setInView] = useState(true);
-  // False until the page-load intro's curtain starts uncovering the hero, so
-  // the hero's entrance choreography plays *during* the reveal, not behind it.
-  const [entered, setEntered] = useState(hasPreloaderPlayed);
-  const handleReveal = useCallback(() => setEntered(true), []);
+  // Page-load intro stage (see `IntroStage`). The hero's text is "entered"
+  // once the intro layer starts peeling away, so its entrance choreography
+  // plays *during* the reveal, not behind it. The media cards run the
+  // intro's conveyor themselves, so they are visible from `load` on.
+  const [introStage, setIntroStage] = useState<IntroStage>(() =>
+    hasPreloaderPlayed() ? "none" : "pending",
+  );
+  const entered =
+    introStage === "none" || introStage === "reveal" || introStage === "done";
+  // Load progress shared by the intro's bar/name and the media conveyor.
+  const introProgress = useMotionValue(introStage === "pending" ? 0 : 1);
+  const handleIntroStart = useCallback(() => setIntroStage("load"), []);
+  const handleReveal = useCallback(() => setIntroStage("reveal"), []);
+  const handleIntroDone = useCallback(() => setIntroStage("done"), []);
 
   const rootRef = useRef<HTMLElement | null>(null);
 
@@ -96,6 +114,8 @@ export function HeroSlider({ slides }: { slides: HeroSlideData[] }) {
 
   const goTo = useCallback(
     (target: number, dir: number) => {
+      // Slides stay put until the intro hands over to the hero.
+      if (!entered) return;
       const next = clamp(target);
       if (next === activeIndex) return;
       setDirection(dir);
@@ -110,7 +130,7 @@ export function HeroSlider({ slides }: { slides: HeroSlideData[] }) {
         setTransitioning(false);
       }, NAV_INTERVAL);
     },
-    [clamp, activeIndex],
+    [clamp, activeIndex, entered],
   );
 
   const tryNavigate = useCallback(
@@ -334,7 +354,6 @@ export function HeroSlider({ slides }: { slides: HeroSlideData[] }) {
   if (count === 0) return null;
 
   const active = slides[activeIndex];
-  const preloaderCards = slides.slice(1, 4);
 
   // Every slide gets a labelled dot in the quick-navigator rail (intro,
   // each project, Creatives, and Work Experience) so each dot corresponds
@@ -361,7 +380,13 @@ export function HeroSlider({ slides }: { slides: HeroSlideData[] }) {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative">
-        <Preloader cards={preloaderCards} onReveal={handleReveal} />
+        <Preloader
+          accent={slides[0].accent}
+          progress={introProgress}
+          onStart={handleIntroStart}
+          onReveal={handleReveal}
+          onDone={handleIntroDone}
+        />
 
         {/* Real page <h1> for SEO/a11y — the per-slide serif titles are <h2>s. */}
         <h1 className="sr-only">
@@ -389,7 +414,10 @@ export function HeroSlider({ slides }: { slides: HeroSlideData[] }) {
           <motion.div
             aria-hidden="true"
             initial={false}
-            animate={{ backgroundColor: active.accent, opacity: navigatorOpen ? 0 : 1 }}
+            animate={{
+              backgroundColor: active.accent,
+              opacity: entered && !navigatorOpen ? 1 : 0,
+            }}
             transition={{ duration: 0.4, ease: HERO_EASE }}
             className="absolute left-0 top-0 bottom-0 z-20 w-1.5"
           />
@@ -428,38 +456,48 @@ export function HeroSlider({ slides }: { slides: HeroSlideData[] }) {
                 </AnimatePresence>
               </div>
             </motion.div>
-
-            {/* Right: persistent vertical media stream — re-centers and
-                flattens when the quick navigator is open. */}
-            <motion.div
-              initial={false}
-              animate={{ opacity: entered ? 1 : 0 }}
-              transition={{ duration: 1.1, ease: HERO_EASE, delay: 0.15 }}
-              className={cn(
-                "absolute inset-0 will-change-transform transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]",
-                navigatorOpen ? "translate-x-0" : "translate-x-[22vw]",
-              )}
-            >
-              <HeroMediaStage
-                slides={slides}
-                activeIndex={activeIndex}
-                scrubIndex={navigatorOpen ? navigatorHover : null}
-                flattened={navigatorOpen}
-                idle={idleEnabled}
-                onOpen={handleCardClick}
-              />
-            </motion.div>
           </div>
 
-          <QuickNavigator
-            items={navigatorItems}
-            activeIndex={activeIndex}
-            open={navigatorOpen}
-            hoverIndex={navigatorHover}
-            onOpenChange={setNavigatorOpen}
-            onHoverChange={setNavigatorHover}
-            onSelect={selectSlide}
-          />
+          {/* Right: persistent vertical media stream — sits ABOVE the page-load
+              intro layer (z-15), so during the intro these same cards run the
+              conveyor and are never wiped. Re-centers and flattens when the
+              quick navigator is open. */}
+          <motion.div
+            initial={false}
+            animate={{ opacity: introStage === "pending" ? 0 : 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="absolute inset-0 z-20"
+          >
+            <HeroMediaStage
+              slides={slides}
+              activeIndex={activeIndex}
+              scrubIndex={navigatorOpen ? navigatorHover : null}
+              flattened={navigatorOpen}
+              idle={idleEnabled}
+              intro={introStage}
+              progress={introProgress}
+              openedSlug={opened?.slug}
+              onOpen={handleCardClick}
+            />
+          </motion.div>
+
+          {/* Hidden until the intro hands over (while faded, its opacity
+              stacking context also keeps it under the intro layer). */}
+          <motion.div
+            initial={false}
+            animate={{ opacity: entered ? 1 : 0 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
+          >
+            <QuickNavigator
+              items={navigatorItems}
+              activeIndex={activeIndex}
+              open={navigatorOpen}
+              hoverIndex={navigatorHover}
+              onOpenChange={setNavigatorOpen}
+              onHoverChange={setNavigatorHover}
+              onSelect={selectSlide}
+            />
+          </motion.div>
         </section>
 
         {/* Mobile / tablet stacked layout */}

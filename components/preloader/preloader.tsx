@@ -4,53 +4,68 @@ import { useEffect, useRef, useState } from "react";
 import {
   animate,
   motion,
-  stagger,
   type AnimationPlaybackControlsWithThen,
+  type MotionValue,
   type AnimationSequence,
 } from "framer-motion";
 import { site } from "@/content/site";
-import { cn } from "@/lib/utils";
 import { HERO_EASE } from "@/components/projects/hero-slide";
 import { PreloaderTitle } from "@/components/preloader/preloader-title";
-import {
-  PreloaderCards,
-  type PreloaderCardData,
-} from "@/components/preloader/preloader-cards";
 import {
   hasPreloaderPlayed,
   markPreloaderPlayed,
 } from "@/components/preloader/preloader-state";
 
 /**
- * Page-load intro, orchestrated as one Framer Motion timeline:
+ * Page-load intro. It is NOT a full-screen cover: it is a dark layer that
+ * sits *between* the hero's text/background and the hero's media cards
+ * (z-15, see `HeroSlider`). So the cards the visitor sees during the intro
+ * are the hero's real cards, running a conveyor (`HeroMediaStage`), and they
+ * are never wiped — only this layer is.
  *
- *  1. INTRO  — dark screen. The hollow name rises into place and is filled
- *              left → right, the role/caption fade in, and the right-hand
- *              media cards resolve from skeletons.
- *  2. WIPE   — a slate-teal curtain sweeps in from the left (clip-path)
- *              while the name splits apart and the cards lift away.
- *  3. UNFURL — the curtain's trailing edge continues left → right, revealing
- *              the hero. `onReveal` fires as it starts so the hero's own
- *              entrance choreography overlaps the reveal.
+ *  1. LOAD   — the hollow name (top-left) rises in; a thin bar on the left
+ *              edge grows bottom → top while the name fills bottom → top in
+ *              lockstep. `onStart` fires so the cards start their glide.
+ *  2. REVEAL — the layer is clipped away left → right, uncovering the hero
+ *              underneath while the cards settle into their resting slot.
+ *              `onReveal` fires as it starts.
+ *  3. DONE   — the layer unmounts. `onDone` fires.
  *
- * Afterwards the overlay is inert (`pointer-events: none`, `visibility:
- * hidden`) and then unmounted. Click / Escape / Enter fast-forwards it.
- * Reduced-motion users skip it entirely.
+ * Click / Escape / Enter fast-forwards it. Reduced-motion users skip it.
  */
 
 /** Dramatic ease-out for entrances (≈ GSAP power4.out). */
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
-/** Weighty ease for the wipe (≈ GSAP power3.inOut / the hero's own ease). */
+/** Weighty ease for the reveal (≈ GSAP power3.inOut / the hero's own ease). */
 const EASE_WIPE = HERO_EASE;
+/** Even, deliberate load-bar fill. */
+const EASE_FILL: [number, number, number, number] = [0.45, 0, 0.25, 1];
 
-const CURTAIN_HIDDEN = "inset(0% 100% 0% 0%)";
-const CURTAIN_COVER = "inset(0% 0% 0% 0%)";
-const CURTAIN_GONE = "inset(0% 0% 0% 100%)";
-
+const LOAD_DURATION = 2.3;
+const REVEAL_DURATION = 1;
 const FAST_FORWARD = 3.5;
 const FONT_WAIT_MS = 1200;
 
+const LAYER_SHOWN = "inset(0% 0% 0% 0%)";
+const LAYER_GONE = "inset(0% 0% 0% 100%)";
+
 type Phase = "intro" | "reveal" | "done";
+
+type Props = {
+  /** The first hero slide's accent — the name and the load bar. */
+  accent: string;
+  /**
+   * 0 → 1 load progress, owned by the hero so its media column can run the
+   * conveyor in lockstep with the bar.
+   */
+  progress: MotionValue<number>;
+  /** Load phase begins (fonts ready): the cards should start gliding. */
+  onStart: () => void;
+  /** The layer starts wiping away: the hero should begin its entrance. */
+  onReveal: () => void;
+  /** The intro is finished (or skipped). */
+  onDone: () => void;
+};
 
 /**
  * `useAnimate`'s scoped `animate` resolves selector strings with
@@ -82,39 +97,38 @@ function resolveSequence(
 }
 
 export function Preloader({
-  cards,
+  accent,
+  progress,
+  onStart,
   onReveal,
-}: {
-  cards: PreloaderCardData[];
-  /** Fired when the curtain starts uncovering the hero. */
-  onReveal: () => void;
-}) {
+  onDone,
+}: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   // Decided once per mount: only a full page load (module state fresh)
-  // plays the intro. Kept separate from `phase` so phase changes mid-timeline
-  // don't re-run the effect below.
+  // plays the intro.
   const [shouldPlay] = useState(() => !hasPreloaderPlayed());
   const [phase, setPhase] = useState<Phase>(shouldPlay ? "intro" : "done");
 
-  const onRevealRef = useRef(onReveal);
-  const controlsRef = useRef<AnimationPlaybackControlsWithThen | null>(null);
-  const speedRef = useRef(1);
-
+  const callbacks = useRef({ onStart, onReveal, onDone });
   useEffect(() => {
-    onRevealRef.current = onReveal;
+    callbacks.current = { onStart, onReveal, onDone };
   });
 
   useEffect(() => {
     if (!shouldPlay) return;
+    const html = document.documentElement;
 
-    const releaseScroll = () => {
-      document.documentElement.classList.remove("overflow-hidden");
+    const release = () => {
+      html.classList.remove("overflow-hidden");
+      delete html.dataset.intro;
     };
 
     const finish = () => {
-      releaseScroll();
+      progress.set(1);
+      release();
       markPreloaderPlayed();
-      onRevealRef.current();
+      callbacks.current.onReveal();
+      callbacks.current.onDone();
       setPhase("done");
     };
 
@@ -123,23 +137,31 @@ export function Preloader({
       return;
     }
 
-    document.documentElement.classList.add("overflow-hidden");
+    html.classList.add("overflow-hidden");
+    html.dataset.intro = "";
 
     let cancelled = false;
+    let speed = 1;
     let fontTimer: ReturnType<typeof setTimeout> | undefined;
+    const live = new Set<AnimationPlaybackControlsWithThen>();
     const alive = () => !cancelled && !!rootRef.current?.isConnected;
+
+    const track = (controls: AnimationPlaybackControlsWithThen) => {
+      controls.speed = speed;
+      live.add(controls);
+      return controls
+        .then(
+          () => undefined,
+          () => undefined,
+        )
+        .finally(() => live.delete(controls));
+    };
 
     const run = (sequence: AnimationSequence): Promise<unknown> => {
       const resolved = resolveSequence(rootRef.current, sequence);
       if (!alive() || !resolved) return Promise.resolve();
       try {
-        const controls = animate(resolved);
-        controls.speed = speedRef.current;
-        controlsRef.current = controls;
-        return controls.then(
-          () => undefined,
-          () => undefined,
-        );
+        return track(animate(resolved));
       } catch {
         return Promise.resolve();
       }
@@ -156,93 +178,53 @@ export function Preloader({
           }),
         ]);
         if (cancelled) return;
-        // The root never attached, or was already torn down: reveal the hero
-        // directly rather than animating nothing and leaving the page stranded
-        // behind a stale overlay.
         if (!alive()) {
           finish();
           return;
         }
 
-        // Stage 1 + 2: intro, then the curtain sweeps across and covers all.
-        await run([
-        [
-          "[data-pl=line]",
-          { y: ["110%", "0%"] },
-          { duration: 1, ease: EASE_OUT, delay: stagger(0.1), at: 0.1 },
-        ],
-        [
-          "[data-pl=card]",
-          { opacity: 1, y: 0 },
-          { duration: 1, ease: EASE_OUT, delay: stagger(0.12), at: 0.2 },
-        ],
-        [
-          "[data-pl=meta]",
-          { opacity: 1, y: 0 },
-          { duration: 0.8, ease: EASE_OUT, at: 0.6 },
-        ],
-        [
-          "[data-pl=caption]",
-          { opacity: 1, y: 0, scale: 1 },
-          { duration: 0.8, ease: EASE_OUT, at: 0.9 },
-        ],
-        [
-          "[data-pl=fill]",
-          { clipPath: "inset(0% 0% 0% 0%)" },
-          { duration: 1, ease: EASE_WIPE, delay: stagger(0.14), at: 0.7 },
-        ],
-        [
-          "[data-pl=skeleton]",
-          { opacity: 0 },
-          { duration: 0.7, ease: "easeOut", delay: stagger(0.15), at: 0.9 },
-        ],
-
-        // Wipe: curtain in, name splits, cards lift away.
-        [
-          "[data-pl=curtain]",
-          { clipPath: CURTAIN_COVER },
-          { duration: 1.05, ease: EASE_WIPE, at: 2 },
-        ],
-        [
-          "[data-pl-split=up]",
-          { y: ["0%", "-110%"] },
-          { duration: 0.9, ease: EASE_WIPE, at: 2.1 },
-        ],
-        [
-          "[data-pl-split=down]",
-          { y: ["0%", "110%"] },
-          { duration: 0.9, ease: EASE_WIPE, at: 2.1 },
-        ],
-        [
-          "[data-pl=card]",
-          { opacity: 0, y: -48 },
-          { duration: 0.7, ease: EASE_WIPE, delay: stagger(0.06), at: 2.05 },
-        ],
-        [
-          "[data-pl=meta], [data-pl=caption]",
-          { opacity: 0, y: -16 },
-          { duration: 0.5, ease: EASE_WIPE, at: 2.05 },
-        ],
+        // Stage 1: load.
+        callbacks.current.onStart();
+        await Promise.all([
+          run([
+            [
+              "[data-pl=line]",
+              { y: ["110%", "0%"] },
+              { duration: 1, ease: EASE_OUT, at: 0 },
+            ],
+            [
+              "[data-pl=meta]",
+              { opacity: 1, y: 0 },
+              { duration: 0.8, ease: EASE_OUT, at: 0.35 },
+            ],
+            [
+              "[data-pl=caption]",
+              { opacity: 1, y: 0, scale: 1 },
+              { duration: 0.8, ease: EASE_OUT, at: 0.6 },
+            ],
+          ]),
+          track(
+            animate(progress, 1, { duration: LOAD_DURATION, ease: EASE_FILL }),
+          ),
         ]);
         if (!alive()) return;
 
-        // Everything below the curtain is now hidden: make the overlay inert
-        // for the reveal, and let the hero begin its own entrance.
+        // Stage 2: reveal — the layer peels away left → right.
         setPhase("reveal");
-        onRevealRef.current();
-
-        // Stage 3: unfurl — the curtain's trailing edge sweeps to the right.
+        delete html.dataset.intro;
+        callbacks.current.onReveal();
         await run([
           [
-            "[data-pl=curtain]",
-            { clipPath: CURTAIN_GONE },
-            { duration: 1.05, ease: EASE_WIPE },
+            "[data-pl=layer]",
+            { clipPath: [LAYER_SHOWN, LAYER_GONE] },
+            { duration: REVEAL_DURATION, ease: EASE_WIPE },
           ],
         ]);
         if (!alive()) return;
 
-        releaseScroll();
+        release();
         markPreloaderPlayed();
+        callbacks.current.onDone();
         setPhase("done");
       } catch {
         if (!cancelled) finish();
@@ -252,25 +234,26 @@ export function Preloader({
     play();
 
     const skip = () => {
-      speedRef.current = FAST_FORWARD;
-      if (controlsRef.current) controlsRef.current.speed = FAST_FORWARD;
+      speed = FAST_FORWARD;
+      live.forEach((controls) => {
+        controls.speed = FAST_FORWARD;
+      });
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter") skip();
     };
-    const el = rootRef.current;
-    el?.addEventListener("click", skip);
+    window.addEventListener("pointerdown", skip);
     window.addEventListener("keydown", onKey);
 
     return () => {
       cancelled = true;
       if (fontTimer) clearTimeout(fontTimer);
-      controlsRef.current?.stop();
-      releaseScroll();
-      el?.removeEventListener("click", skip);
+      live.forEach((controls) => controls.stop());
+      release();
+      window.removeEventListener("pointerdown", skip);
       window.removeEventListener("keydown", onKey);
     };
-  }, [shouldPlay]);
+  }, [shouldPlay, progress]);
 
   if (phase === "done") return null;
 
@@ -280,47 +263,39 @@ export function Preloader({
       data-preloader
       role="status"
       aria-live="polite"
-      className={cn(
-        "fixed inset-0 z-50 overflow-hidden",
-        phase === "reveal" && "pointer-events-none",
-      )}
+      className={
+        phase === "reveal"
+          ? "pointer-events-none fixed inset-0 z-[15]"
+          : "fixed inset-0 z-[15]"
+      }
     >
       <span className="sr-only">{site.preloader.label}</span>
 
-      {/* Dark stage — hidden (not just covered) once the curtain has landed. */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "absolute inset-0 bg-preloader text-foreground",
-          phase === "reveal" && "invisible",
-        )}
-      >
-        <div className="grid h-full grid-cols-1 md:grid-cols-[1.15fr_0.85fr]">
-          <div className="relative flex flex-col justify-center px-8 md:px-12 lg:px-16">
-            <PreloaderTitle />
-
-            <motion.p
-              data-pl="caption"
-              initial={{ opacity: 0, y: 16, scale: 0.96 }}
-              className="absolute bottom-8 left-8 max-w-[16rem] rounded-2xl rounded-bl-sm border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs leading-snug text-zinc-400 md:bottom-10 md:left-12 lg:left-16"
-            >
-              {site.preloader.caption}
-            </motion.p>
-          </div>
-
-          <PreloaderCards cards={cards} />
-        </div>
-      </div>
-
-      {/* Slate-teal curtain: covers the dark stage, then uncovers the hero. */}
       <motion.div
-        data-pl="curtain"
+        data-pl="layer"
         aria-hidden="true"
-        initial={{ clipPath: CURTAIN_HIDDEN }}
-        className="absolute inset-0 bg-curtain"
-      />
+        initial={{ clipPath: LAYER_SHOWN }}
+        className="absolute inset-0 overflow-hidden bg-preloader text-foreground"
+      >
+        <PreloaderTitle progress={progress} color={accent} />
 
-      {/* No-JS: never trap the page behind the overlay. */}
+        {/* Left-edge load bar: grows bottom → top with the progress. Once
+            the layer is gone, the hero's own accent strip takes its place. */}
+        <motion.div
+          className="absolute inset-y-0 left-0 w-1.5 origin-bottom"
+          style={{ background: accent, scaleY: progress }}
+        />
+
+        <motion.p
+          data-pl="caption"
+          initial={{ opacity: 0, y: 16, scale: 0.96 }}
+          className="absolute bottom-8 left-8 max-w-[17rem] rounded-2xl bg-white/[0.06] px-4 py-3 text-xs leading-snug text-zinc-300 italic md:bottom-10 md:left-12 lg:left-16"
+        >
+          {site.preloader.caption}
+        </motion.p>
+      </motion.div>
+
+      {/* No-JS: never trap the page behind the layer. */}
       <noscript>
         <style>{"[data-preloader]{display:none!important}"}</style>
       </noscript>

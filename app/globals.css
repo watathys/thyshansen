@@ -16,10 +16,9 @@
   --accent: #e6c9a0;
   --accent-foreground: #1c2b33;
 
-  /* Page-load intro: a deep neutral screen, then a slate-teal curtain that
-   * wipes across before the hero is revealed. */
-  --preloader: #18181b;
-  --curtain: #2d4f64;
+  /* Page-load intro backdrop. Its bar + curtain take the first hero slide's
+   * own background (see `Preloader`), so the hand-off is seamless. */
+  --preloader: #111111;
 }
 
 @theme inline {
@@ -30,7 +29,6 @@
   --color-card-bg: var(--card-bg);
 
   --color-preloader: var(--preloader);
-  --color-curtain: var(--curtain);
 
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
@@ -87,11 +85,14 @@ h3 {
   display: none;
 }
 
-/* Hollow headline used by the intro: transparent fill + hairline stroke.
- * A second, filled copy is clip-revealed on top of it to "illuminate" it. */
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(245, 245, 247, 0.55);
+/* The fixed site header stays hidden while the page-load intro plays
+ * (`Preloader` sets `data-intro` on <html>), then fades in with the reveal. */
+[data-site-header] {
+  transition: opacity 0.8s ease 0.3s;
+}
+html[data-intro] [data-site-header] {
+  opacity: 0;
+  transition: none;
 }
 
 /* Non-active cards in the hero's quick-navigator scrub desaturate to
@@ -106,10 +107,11 @@ h3 {
   transition: filter 0.25s ease;
 }
 
-/* The right-column media track now owns its 3D tilt + perspective inline
- * (see `HeroMediaStage`) so the tilt and the vertical glide are a single,
- * rigid transform on one element — no CSS/JS transform conflict. The
- * `.hero-tilt` classes were removed with that refactor. */
+/* Homepage media column: every card but the focused one is greyscale and
+ * translucent, easing back to full color as it comes into focus. */
+.media-card-muted {
+  filter: saturate(0) opacity(0.55);
+}
 
 /* Respect users who've asked for reduced motion */
 @media (prefers-reduced-motion: reduce) {
