@@ -9,9 +9,11 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <CreativesShowcase
-      eyebrow={site.heroCreatives.eyebrow}
-      description={site.heroCreatives.description}
-    />
+    <div className="theme-creatives">
+      <CreativesShowcase
+        eyebrow={site.heroCreatives.eyebrow}
+        description={site.heroCreatives.description}
+      />
+    </div>
   );
 }

@@ -37,6 +37,11 @@
    * and UI copy (font-sans). Both wired via next/font in app/layout.tsx. */
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
+
+  /* Every Tailwind `transition` eases out on Apple's fluid curve: fast to
+   * respond, long soft settle, never a linear or bouncy finish. */
+  --default-transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  --default-transition-duration: 200ms;
 }
 
 html {
@@ -47,6 +52,10 @@ html {
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   /* Matches the hero slide duration so any body-level color shift (e.g. the
    * per-project background fade) interpolates over the full glide instead of
    * snapping partway through. */
@@ -60,7 +69,35 @@ h2,
 h3 {
   font-family: var(--font-serif);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  /* Tracking is size-specific: display type tightens, body stays near 0. */
+  letter-spacing: -0.02em;
+}
+
+/* Apple-style surfaces: a soft lifted panel with a hairline edge instead of
+ * a hard border. `surface-quiet` is the same shape with no fill, for
+ * secondary groupings that sit inside or beside a surface. */
+.surface {
+  border-radius: 22px;
+  background-color: var(--card-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--border),
+    0 18px 40px -28px rgba(0, 0, 0, 0.55);
+}
+.surface-quiet {
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* Creatives runs on true black (matching its black homepage card) with
+ * Apple's dark-mode grays, so the photography carries the color. Scoped via
+ * custom properties, so every utility inside picks the palette up. */
+.theme-creatives {
+  --background: #000000;
+  --card-bg: #1d1d1f;
+  --muted: #a1a1a6;
+  --border: rgba(255, 255, 255, 0.12);
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 ::selection {
@@ -136,21 +173,39 @@ html[data-intro] [data-site-header] {
 /* Translucent chrome material: content scrolls underneath and stays faintly
  * visible instead of hiding behind an opaque bar. */
 .material-bar {
-  background-color: color-mix(in srgb, var(--color-background) 72%, transparent);
+  background-color: color-mix(in srgb, var(--background) 72%, transparent);
   backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.material-bar-light {
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .material-bar {
-    background-color: var(--color-background);
+  .material-bar-light {
+    background-color: #ffffff;
     backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+  }
+  .material-bar {
+    background-color: var(--background);
+    backdrop-filter: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .press:active {
     transform: none;
+  }
+}
+
+/* Higher-contrast preference: solid, clearly edged surfaces. */
+@media (prefers-contrast: more) {
+  :root {
+    --border: rgba(245, 245, 247, 0.45);
+  }
+  .material-bar {
+    background-color: var(--background);
+    backdrop-filter: none;
   }
 }

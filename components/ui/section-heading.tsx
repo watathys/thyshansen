@@ -14,11 +14,11 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="text-3xl tracking-tight text-foreground sm:text-4xl">
+      <h2 className="text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.05] tracking-[-0.025em] text-foreground">
         {title}
       </h2>
       {description ? (
-        <p className="mt-3 text-base leading-relaxed text-muted">
+        <p className="mt-4 text-lg leading-[1.5] text-muted">
           {description}
         </p>
       ) : null}

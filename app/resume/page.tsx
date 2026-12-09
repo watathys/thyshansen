@@ -34,7 +34,7 @@ export default function ResumePage() {
             <a
               href={site.resumeUrl}
               download="Thys_Hansen_Resume.pdf"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="press inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <svg
                 className="h-4 w-4"
@@ -58,7 +58,7 @@ export default function ResumePage() {
         </div>
 
         {/* Embedded PDF Viewer Container */}
-        <div className="overflow-hidden rounded-2xl border border-border bg-card-bg shadow-sm">
+        <div className="overflow-hidden surface shadow-sm">
           <div className="border-b border-border bg-background px-6 py-3.5 flex items-center justify-between text-xs text-muted">
             <span className="font-semibold text-foreground">
               Thys_Hansen_Resume.pdf
@@ -95,7 +95,7 @@ export default function ResumePage() {
                 <a
                   href={site.resumeUrl}
                   download="Thys_Hansen_Resume.pdf"
-                  className="mt-6 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white shadow transition-colors hover:bg-accent/90"
+                  className="press mt-6 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-accent-foreground shadow transition-colors hover:bg-accent/90"
                 >
                   Download Thys_Hansen_Resume.pdf
                 </a>

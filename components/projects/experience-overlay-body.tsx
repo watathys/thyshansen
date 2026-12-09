@@ -24,7 +24,7 @@ export function ExperienceOverlayBody({ slide }: { slide: HeroSlideData }) {
             >
               {slide.eyebrow}
             </p>
-            <h2 className="mt-4 font-serif text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-tight tracking-tight text-foreground">
+            <h2 className="mt-4 font-serif text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-[-0.025em] text-foreground">
               Resume & Career History
             </h2>
             <p className="mt-2 text-sm text-muted">
@@ -36,7 +36,7 @@ export function ExperienceOverlayBody({ slide }: { slide: HeroSlideData }) {
             <a
               href={site.resumeUrl}
               download="Thys_Hansen_Resume.pdf"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="press inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <svg
                 className="h-4 w-4"
@@ -86,7 +86,7 @@ export function ExperienceOverlayBody({ slide }: { slide: HeroSlideData }) {
               Resume Document Viewer
             </h3>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-border bg-card-bg shadow-sm">
+          <div className="overflow-hidden surface shadow-sm">
             <div className="border-b border-border bg-background px-6 py-3.5 flex items-center justify-between text-xs text-muted">
               <span className="font-semibold text-foreground">
                 Thys_Hansen_Resume.pdf
@@ -123,7 +123,7 @@ export function ExperienceOverlayBody({ slide }: { slide: HeroSlideData }) {
                   <a
                     href={site.resumeUrl}
                     download="Thys_Hansen_Resume.pdf"
-                    className="mt-6 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white shadow transition-colors hover:bg-accent/90"
+                    className="press mt-6 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-accent-foreground shadow transition-colors hover:bg-accent/90"
                   >
                     Download Thys_Hansen_Resume.pdf
                   </a>

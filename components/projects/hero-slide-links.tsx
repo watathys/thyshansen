@@ -33,7 +33,7 @@ export function HeroSlideLinks({
             {...(external
               ? { target: "_blank", rel: "noopener noreferrer" }
               : {})}
-            className="text-eyebrow inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-bold transition-opacity duration-300 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
+            className="press text-eyebrow inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-bold transition-opacity duration-300 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
             style={{
               color: accent,
               borderColor: `color-mix(in srgb, ${accent} 45%, transparent)`,

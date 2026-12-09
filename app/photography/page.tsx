@@ -39,7 +39,7 @@ export default function PhotographyPage() {
             <PhotoGrid photos={site.photos} />
           </div>
         ) : (
-          <div className="mt-12 rounded-2xl border border-border bg-card-bg p-8 text-center text-muted">
+          <div className="mt-12 surface p-8 text-center text-muted">
             <p className="text-base font-medium text-foreground">
               No photos added yet
             </p>

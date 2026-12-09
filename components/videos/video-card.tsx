@@ -143,7 +143,7 @@ export function VideoCard({ video, variant = "card" }: VideoCardProps) {
         "group flex flex-col",
         isPlain
           ? ""
-          : "overflow-hidden rounded-2xl border border-border bg-card-bg transition-colors hover:border-accent/40",
+          : "overflow-hidden surface transition-colors hover:border-accent/40",
       )}
     >
       <div

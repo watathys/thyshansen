@@ -9,7 +9,7 @@ export function TikTokCard({ video }: { TikTokVideo: TikTokVideo } & { video: Ti
 
   if (video.isYouTubeShort && video.youtubeId) {
     return (
-      <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card-bg">
+      <div className="flex flex-col overflow-hidden surface">
         <div className="relative aspect-[9/16] max-h-[420px] w-full bg-zinc-900 mx-auto">
           {!isPlayingShort ? (
             <button
@@ -69,7 +69,7 @@ export function TikTokCard({ video }: { TikTokVideo: TikTokVideo } & { video: Ti
       href={video.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col justify-between rounded-2xl border border-border bg-card-bg p-5 transition-all duration-200 hover:border-accent/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group flex flex-col justify-between surface p-5 transition-all duration-200 hover:border-accent/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <div>
         <div className="flex items-center justify-between">

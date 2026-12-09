@@ -20,6 +20,8 @@ export function SiteFooter() {
   // light surface so it doesn't clash with that page's red/white palette.
   const onToriiPage = pathname === "/MakeAToriiGate";
   const light = theme !== null || onToriiPage;
+  // Creatives runs on its own black palette; the footer joins it there.
+  const onCreatives = pathname === "/gallery";
 
   const linkClass = cn(
     "rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
@@ -31,6 +33,7 @@ export function SiteFooter() {
       className={cn(
         "border-t bg-background",
         light ? "border-zinc-200" : "border-border",
+        onCreatives && "theme-creatives",
       )}
       // Inline style wins over `bg-background`, so the dark pages are untouched.
       style={

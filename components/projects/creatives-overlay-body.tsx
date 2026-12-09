@@ -8,7 +8,7 @@ import type { HeroSlideData } from "@/components/projects/hero-slide";
  */
 export function CreativesOverlayBody({ slide }: { slide: HeroSlideData }) {
   return (
-    <div className="bg-background text-foreground">
+    <div className="theme-creatives">
       <CreativesShowcase
         eyebrow={slide.eyebrow}
         description={slide.description}

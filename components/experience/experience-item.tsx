@@ -26,7 +26,7 @@ export function ExperienceItem({
       </span>
 
       {/* Experience Content Card */}
-      <div className="rounded-2xl border border-border bg-card-bg p-6 sm:p-8">
+      <div className="surface p-6 sm:p-8">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-xl font-bold tracking-tight text-foreground">

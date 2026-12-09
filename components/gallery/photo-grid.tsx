@@ -21,7 +21,7 @@ function PhotoTile({
 
   return (
     <div
-      className="group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-card-bg transition-all duration-300 hover:border-accent/50 hover:shadow-md break-inside-avoid"
+      className="group relative cursor-pointer overflow-hidden surface transition-all duration-300 hover:border-accent/50 hover:shadow-md break-inside-avoid"
       onClick={onClick}
       role="button"
       tabIndex={0}
@@ -35,7 +35,7 @@ function PhotoTile({
     >
       <div className="relative w-full overflow-hidden">
         {!hasError ? (
-          <div className="relative aspect-[4/3] w-full group-hover:scale-105 transition-transform duration-300">
+          <div className="relative aspect-[4/3] w-full group-hover:scale-[1.03] transition-transform duration-300">
             <Image
               src={photo.src}
               alt={photo.alt}
@@ -48,7 +48,7 @@ function PhotoTile({
           </div>
         ) : (
           /* Stylized Photo Placeholder Tile when real image file is not uploaded yet */
-          <div className="flex aspect-[4/3] w-full flex-col items-center justify-center bg-gradient-to-br from-card-bg via-border/30 to-border/60 p-6 text-center transition-transform duration-300 group-hover:scale-105">
+          <div className="flex aspect-[4/3] w-full flex-col items-center justify-center bg-gradient-to-br from-card-bg via-border/30 to-border/60 p-6 text-center transition-transform duration-300 group-hover:scale-[1.03]">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
               <svg
                 className="h-6 w-6"

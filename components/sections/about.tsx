@@ -50,9 +50,9 @@ export function About({
             {site.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="flex flex-col rounded-2xl border border-border bg-card-bg p-6 text-left"
+                className="flex flex-col surface p-6 text-left"
               >
-                <span className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                <span className="text-4xl font-semibold tracking-[-0.03em] text-foreground sm:text-5xl">
                   {stat.value}
                 </span>
                 <span className="mt-2 text-sm font-medium text-muted">
@@ -64,7 +64,7 @@ export function About({
         ) : null}
 
         {/* Academic & Strategic Background Card */}
-        <div className="rounded-2xl border border-border bg-card-bg p-6 sm:p-8">
+        <div className="surface p-6 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <span className="text-eyebrow font-sans text-xs font-bold text-accent">
@@ -103,7 +103,7 @@ export function About({
 
         {/* Compact Fact Row / Grid */}
         {site.facts.length > 0 ? (
-          <div className="rounded-2xl border border-border bg-background p-6 sm:p-8">
+          <div className="surface-quiet p-6 sm:p-8">
             <h3 className="text-eyebrow font-sans text-xs font-bold text-accent">
               {about.factsLabel}
             </h3>

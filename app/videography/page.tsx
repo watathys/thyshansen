@@ -35,7 +35,7 @@ export default function VideographyPage() {
           </div>
 
           {/* Tools & Wheatley Growth Banner */}
-          <div className="mt-8 grid gap-6 rounded-2xl border border-border bg-card-bg p-6 sm:p-8 md:grid-cols-[1fr_auto]">
+          <div className="mt-8 grid gap-6 surface p-6 sm:p-8 md:grid-cols-[1fr_auto]">
             <div>
               <h3 className="text-eyebrow font-sans text-xs font-bold text-accent">
                 Production Stack & Tools

@@ -20,7 +20,7 @@ export function ProjectCard({
 
   if (isFeatured) {
     return (
-      <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card-bg transition-colors hover:border-accent/50 lg:col-span-2 lg:flex-row">
+      <div className="group relative flex flex-col overflow-hidden surface transition-colors hover:border-accent/50 lg:col-span-2 lg:flex-row">
         {/* Image / Media Tile */}
         <div className="relative aspect-[16/10] w-full lg:aspect-auto lg:w-1/2 overflow-hidden bg-border/20">
           {hasImage && project.image ? (
@@ -31,7 +31,7 @@ export function ProjectCard({
               sizes="(max-width: 1024px) 100vw, 50vw"
               className={cn(
                 imageFitClass(project.imageFit),
-                "transition-transform duration-300 group-hover:scale-105",
+                "transition-transform duration-300 group-hover:scale-[1.03]",
               )}
             />
           ) : (
@@ -114,7 +114,7 @@ export function ProjectCard({
   }
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card-bg transition-colors hover:border-accent/40">
+    <div className="group flex flex-col overflow-hidden surface transition-colors hover:border-accent/40">
       {/* Image / Media Tile */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-border/20">
         {hasImage && project.image ? (
@@ -125,7 +125,7 @@ export function ProjectCard({
             sizes="(max-width: 768px) 100vw, 50vw"
             className={cn(
               imageFitClass(project.imageFit),
-              "transition-transform duration-300 group-hover:scale-105",
+              "transition-transform duration-300 group-hover:scale-[1.03]",
             )}
           />
         ) : (

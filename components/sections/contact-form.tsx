@@ -12,7 +12,7 @@ export function ContactForm() {
   );
 
   return (
-    <div className="w-full rounded-2xl border border-border bg-card-bg p-6 sm:p-8">
+    <div className="w-full surface p-6 sm:p-8">
       <h3 className="text-xl font-bold tracking-tight text-foreground">
         Send a direct message
       </h3>
@@ -67,7 +67,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="name"
-              className="block text-xs font-semibold uppercase tracking-wider text-foreground"
+              className="block text-sm font-medium text-foreground"
             >
               Your Name
             </label>
@@ -77,7 +77,7 @@ export function ContactForm() {
               name="name"
               required
               placeholder="e.g. Sarah Jenkins"
-              className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
+              className="mt-1.5 w-full rounded-[14px] border border-transparent bg-white/[0.06] focus:bg-white/[0.09] px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
             />
             {state.fieldErrors?.name ? (
               <p className="mt-1 text-xs font-medium text-red-500">
@@ -90,7 +90,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="email"
-              className="block text-xs font-semibold uppercase tracking-wider text-foreground"
+              className="block text-sm font-medium text-foreground"
             >
               Your Email
             </label>
@@ -100,7 +100,7 @@ export function ContactForm() {
               name="email"
               required
               placeholder="e.g. sarah@company.com"
-              className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
+              className="mt-1.5 w-full rounded-[14px] border border-transparent bg-white/[0.06] focus:bg-white/[0.09] px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
             />
             {state.fieldErrors?.email ? (
               <p className="mt-1 text-xs font-medium text-red-500">
@@ -113,7 +113,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="message"
-              className="block text-xs font-semibold uppercase tracking-wider text-foreground"
+              className="block text-sm font-medium text-foreground"
             >
               Message
             </label>
@@ -123,7 +123,7 @@ export function ContactForm() {
               rows={4}
               required
               placeholder="Hi Thys, I saw Junbi and would love to talk about a PM role at..."
-              className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
+              className="mt-1.5 w-full rounded-[14px] border border-transparent bg-white/[0.06] focus:bg-white/[0.09] px-4 py-3 text-sm text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
             />
             {state.fieldErrors?.message ? (
               <p className="mt-1 text-xs font-medium text-red-500">
@@ -136,7 +136,7 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-foreground px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-accent disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:w-auto"
+            className="press inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-accent disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:w-auto"
           >
             {isPending ? (
               <>

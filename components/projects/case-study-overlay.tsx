@@ -41,6 +41,8 @@ import { cn } from "@/lib/utils";
 
 /** Height of the sticky top bar (px) — matches the inline styles below. */
 const TOP_BAR_H = 64;
+/** Creatives body color; matches `.theme-creatives` in globals.css. */
+const CREATIVES_BODY = "#000000";
 
 /** The homepage media card's aspect ratio, so the hero keeps it true. */
 const CARD_W = 340;
@@ -128,9 +130,11 @@ export function CaseStudyOverlay({
     slide.slug === "intro";
   const bodyColor = cinematic && theme
     ? theme.background
-    : isDarkBody
-      ? "#3d5a70"
-      : "#ffffff";
+    : slide.slug === "creatives"
+      ? CREATIVES_BODY
+      : isDarkBody
+        ? "#3d5a70"
+        : "#ffffff";
   const barText = scrolled
     ? isDarkBody
       ? "text-white"

@@ -172,7 +172,7 @@ export function HeroSlidePanel({
           <Link
             href={slide.href}
             onClick={(e) => onOpen?.(slide, e)}
-            className="group/cta text-eyebrow inline-flex items-center gap-3 rounded-full border px-6 py-3 text-xs font-bold transition-opacity duration-300 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
+            className="press group/cta text-eyebrow inline-flex items-center gap-3 rounded-full border px-6 py-3 text-xs font-bold transition-opacity duration-300 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
             style={{
               color: accent,
               borderColor: `color-mix(in srgb, ${accent} 45%, transparent)`,

@@ -61,7 +61,7 @@ export function MobileHeroSlides({ slides }: { slides: HeroSlideData[] }) {
               ) : (
                 <Link
                   href={slide.href}
-                  className="text-eyebrow inline-flex w-fit items-center gap-3 rounded-full border px-6 py-3 text-xs font-bold"
+                  className="press text-eyebrow inline-flex w-fit items-center gap-3 rounded-full border px-6 py-3 text-xs font-bold"
                   style={{
                     color: slide.accent,
                     borderColor: `color-mix(in srgb, ${slide.accent} 45%, transparent)`,

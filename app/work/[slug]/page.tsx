@@ -92,7 +92,7 @@ export default async function WorkDetailPage({
         </div>
 
         {/* Image / Media Banner */}
-        <div className="mt-8 relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border bg-card-bg">
+        <div className="mt-8 relative aspect-[16/9] w-full overflow-hidden surface">
           {hasImage && project.image ? (
             <Image
               src={project.image}

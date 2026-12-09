@@ -22,7 +22,7 @@ export function ButtonLink({
   const isExternal = href.startsWith("http") || href.startsWith("mailto:");
 
   const base =
-    "inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition-colors";
+    "press inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium tracking-[-0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
   const variants = {
     primary: "bg-foreground text-background hover:bg-accent",
     secondary:
