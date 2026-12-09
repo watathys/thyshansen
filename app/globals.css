@@ -123,3 +123,34 @@ html[data-intro] [data-site-header] {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Press feedback: controls acknowledge the pointer on press-down, not on
+ * release, with a small quick scale (Apple's ~0.97 / 100ms ease-out). */
+.press {
+  transition: transform 100ms ease-out;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Translucent chrome material: content scrolls underneath and stays faintly
+ * visible instead of hiding behind an opaque bar. */
+.material-bar {
+  background-color: color-mix(in srgb, var(--color-background) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .material-bar {
+    background-color: var(--color-background);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active {
+    transform: none;
+  }
+}

@@ -212,12 +212,34 @@ export interface Photo {
   caption?: string;
 }
 
-export interface Video {
+interface VideoBase {
   title: string;
-  youtubeId: string;
   description?: string;
   category?: string;
+}
+
+/** A video embedded from YouTube (thumbnail first, iframe on click). */
+export interface YouTubeVideo extends VideoBase {
+  kind?: "youtube";
+  youtubeId: string;
   isShort?: boolean;
+}
+
+/** A video file served from /public, played with the native player. */
+export interface HostedVideo extends VideoBase {
+  kind: "hosted";
+  /** Path relative to /public, e.g. "/videos/my-short.mp4". */
+  src: string;
+  poster: string;
+  /** Shot 9:16; framed inside the same 16:9 tile as the other videos. */
+  isVertical?: boolean;
+}
+
+export type Video = YouTubeVideo | HostedVideo;
+
+/** Stable React key / identifier for either kind of video. */
+export function videoKey(video: Video): string {
+  return video.kind === "hosted" ? video.src : video.youtubeId;
 }
 
 export interface TikTokVideo {
@@ -454,6 +476,8 @@ export interface SiteContent {
   /** Long-form cinematic case studies, matched to a `Project` by `slug`. */
   caseStudies: CaseStudy[];
   experience: ExperienceRole[];
+  /** Professional event coverage, shown ahead of the travel photography. */
+  eventPhotos: Photo[];
   photos: Photo[];
   videos: Video[];
   videography: VideographyInfo;
@@ -1446,6 +1470,39 @@ export const site: SiteContent = {
     },
   ],
 
+  eventPhotos: [
+    {
+      src: "/photography/mitt-romney-byu-marriott.jpg",
+      alt: "Senator Mitt Romney speaking at a podium at the BYU Marriott School of Business",
+      caption: "Senator Mitt Romney, BYU Marriott School of Business",
+    },
+    {
+      src: "/photography/mitt-romney-byu-marriott-2.jpg",
+      alt: "Senator Mitt Romney in a seated on-stage conversation at BYU Marriott",
+      caption: "Senator Mitt Romney in conversation, BYU Marriott",
+    },
+    {
+      src: "/photography/sheri-dew-wheatley-institute.jpg",
+      alt: "Sheri Dew in a seated on-stage conversation at a BYU Wheatley Institute event",
+      caption: "Sheri Dew, BYU Wheatley Institute",
+    },
+    {
+      src: "/photography/sheri-dew-byu-lecture.jpg",
+      alt: "Sheri Dew speaking at a podium to an audience at BYU",
+      caption: "Sheri Dew speaking at BYU",
+    },
+    {
+      src: "/photography/keynote-podium.jpg",
+      alt: "A speaker addressing an audience from a podium in a darkened auditorium",
+      caption: "Keynote address, BYU",
+    },
+    {
+      src: "/photography/wheatley-institute-conversation.jpg",
+      alt: "Two speakers in a seated on-stage conversation under blue stage lighting",
+      caption: "On-stage conversation, BYU Wheatley Institute",
+    },
+  ],
+
   photos: [
     {
       src: "/photography/salt-lake-city-utah.jpg",
@@ -1536,6 +1593,16 @@ export const site: SiteContent = {
       title: "Wheatley Institute Feature Production 3",
       youtubeId: "8C2mmAkzrWo",
       category: "Documentary & Academic",
+    },
+    {
+      kind: "hosted",
+      title: "Faith and Belief at Work: 2025 MBA Case Competition",
+      src: "/videos/faith-and-belief-short.mp4",
+      poster: "/videos/faith-and-belief-short-poster.jpg",
+      isVertical: true,
+      category: "Event Short · Wheatley Institute",
+      description:
+        "Shot and edited with the Wheatley Institute while covering BYU Marriott's MBA case competition as photographer and videographer.",
     },
     {
       title: "Fun video I made about an apple because I was bored.",

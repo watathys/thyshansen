@@ -1,4 +1,4 @@
-import { site } from "@/content/site";
+import { site, videoKey } from "@/content/site";
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { VideoCard } from "@/components/videos/video-card";
@@ -12,7 +12,7 @@ export function Videos() {
         <SectionHeading eyebrow="Videos" title="Demos & talks" />
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {site.videos.map((video) => (
-            <VideoCard key={video.youtubeId} video={video} />
+            <VideoCard key={videoKey(video)} video={video} />
           ))}
         </div>
       </Container>

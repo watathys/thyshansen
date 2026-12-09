@@ -2,7 +2,22 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
+import { motion, useReducedMotion, type PanInfo } from "framer-motion";
 import type { Photo } from "@/content/site";
+
+/** Enter "materializes" the photo: scale and blur resolve together. */
+const MATERIALIZE_SPRING = { type: "spring", bounce: 0, duration: 0.4 } as const;
+/** Scroll-view deceleration rate used to project where a flick would land. */
+const DECELERATION_RATE = 0.998;
+/** A swipe whose projected landing passes this share of the width pages. */
+const SWIPE_PAGE_FRACTION = 0.2;
+/** Resistance while dragging the photo (rubber-banding, never a hard stop). */
+const DRAG_ELASTIC = 0.55;
+
+/** Distance (px) momentum would carry a release velocity (px/s). */
+function projectMomentum(velocity: number): number {
+  return ((velocity / 1000) * DECELERATION_RATE) / (1 - DECELERATION_RATE);
+}
 
 interface LightboxProps {
   photos: Photo[];
@@ -50,7 +65,7 @@ function LightboxImage({ photo }: { photo: Photo }) {
       alt={photo.alt}
       fill
       sizes="(max-width: 1280px) 100vw, 1280px"
-      className="object-contain transition-all duration-300"
+      className="pointer-events-none select-none object-contain"
       priority
       onError={() => setHasError(true)}
     />
@@ -64,6 +79,7 @@ export function Lightbox({
   onNavigate,
 }: LightboxProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const reduceMotion = useReducedMotion();
 
   const isOpen = currentIndex !== null && currentIndex >= 0 && currentIndex < photos.length;
   const photo = isOpen ? photos[currentIndex] : null;
@@ -106,6 +122,16 @@ export function Lightbox({
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose, handlePrev, handleNext]);
+
+  // Swipe between photos: project the release velocity forward and page if
+  // the flick would carry the photo far enough, so a short fast flick and a
+  // long slow drag both work.
+  const handleDragEnd = (_event: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
+    const landing = info.offset.x + projectMomentum(info.velocity.x);
+    const threshold = window.innerWidth * SWIPE_PAGE_FRACTION;
+    if (landing <= -threshold) handleNext();
+    else if (landing >= threshold) handlePrev();
+  };
 
   if (!isOpen || !photo) return null;
 
@@ -178,10 +204,26 @@ export function Lightbox({
             </button>
           ) : null}
 
-          {/* Image Display */}
-          <div className="relative h-[65vh] w-full max-w-4xl overflow-hidden rounded-xl bg-zinc-900/50 sm:h-[75vh]">
-            <LightboxImage key={photo.src} photo={photo} />
-          </div>
+          {/* Image Display: draggable for swipe paging, keyed so each photo
+           * materializes in as the current one changes. */}
+          <motion.div
+            key={photo.src}
+            drag={photos.length > 1 ? "x" : false}
+            dragSnapToOrigin
+            dragElastic={DRAG_ELASTIC}
+            dragConstraints={{ left: 0, right: 0 }}
+            onDragEnd={handleDragEnd}
+            initial={
+              reduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.96, filter: "blur(8px)" }
+            }
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            transition={reduceMotion ? { duration: 0.2 } : MATERIALIZE_SPRING}
+            className="relative h-[65vh] w-full max-w-4xl cursor-grab touch-pan-y overflow-hidden rounded-[20px] bg-zinc-900/50 active:cursor-grabbing sm:h-[75vh]"
+          >
+            <LightboxImage photo={photo} />
+          </motion.div>
 
           {/* Next Arrow */}
           {photos.length > 1 ? (
