@@ -99,50 +99,54 @@
   .thumb img { width: 100%; height: 100%; object-fit: contain; }
   .thumb[aria-selected="true"] { box-shadow: 0 0 0 2px var(--green); }
 
-  /* Menu */
+  /* Menu: category cards */
   .menu { padding: 72px 0 80px; border-top: 1px solid var(--hair); }
-  .menu-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
+  .menu-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
   h2.section { font-size: 36px; letter-spacing: -.02em; line-height: 1.1; margin: 0 0 6px; }
   .section-note { margin: 0; color: var(--muted); font-size: 15px; }
-  .segmented { display: inline-flex; background: #f0f1ee; border-radius: 999px; padding: 4px; gap: 2px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
-  .seg { border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: var(--body); padding: 9px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background .2s var(--ease), color .2s var(--ease); }
-  .seg:hover { color: var(--ink); }
-  .seg[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-  .panel[hidden] { display: none; }
-  .group + .group { margin-top: 44px; }
-  .group-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; flex-wrap: wrap; }
-  .group-head h3 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
-  .group-note { margin: 0; color: var(--muted); font-size: 15px; }
-  .items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
-  .item { padding: 18px 0; border-bottom: 1px solid var(--hair); }
-  .item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-  .name { font-weight: 700; font-size: 17px; }
-  .price { font-weight: 700; font-size: 17px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .price small { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 2px; }
-  .desc { display: block; color: var(--body); font-size: 15px; margin-top: 3px; max-width: 46ch; }
-  .sizes { display: block; color: var(--muted); font-size: 13px; margin-top: 6px; font-variant-numeric: tabular-nums; }
-  .sizes i { font-style: normal; margin: 0 4px; color: #c3c9c6; }
-  .order-note { margin: 36px 0 0; color: var(--muted); font-size: 15px; }
-  .order-note a { color: var(--green); font-weight: 700; }
+  .cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .cat { display: block; text-decoration: none; color: var(--ink); }
+  .cat-img { position: relative; aspect-ratio: 5 / 4; border-radius: 22px; background: var(--cat); overflow: hidden; }
+  .cat-img img { width: 100%; height: 100%; object-fit: contain; padding: 18px 18px 30px; transition: transform .45s var(--ease); }
+  .cat-img img.fill { object-fit: cover; padding: 0; }
+  .cat:hover .cat-img img { transform: scale(1.05); }
+  .range { position: absolute; right: 12px; bottom: 12px; background: #fff; color: var(--ink); font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.08); font-variant-numeric: tabular-nums; }
+  .cat-body { padding: 14px 4px 0; }
+  .cat h3 { margin: 0; font-size: 21px; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; }
+  .cat h3 svg { opacity: 0; transform: translateX(-4px); transition: opacity .25s var(--ease), transform .25s var(--ease); color: var(--green); }
+  .cat:hover h3 svg { opacity: 1; transform: none; }
+  .cat p { margin: 4px 0 0; color: var(--body); font-size: 15px; }
+  .cat .examples { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
+  .order-note { margin: 32px 0 0; color: var(--muted); font-size: 15px; }
 
-  /* Visit */
-  .visit { background: var(--band); padding: 72px 0; }
-  .visit-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 56px; margin-top: 32px; }
-  .visit h3 { font-size: 14px; font-weight: 700; color: var(--muted); margin: 0 0 14px; }
-  .hours { list-style: none; margin: 0; padding: 0; }
-  .hours li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e4df; font-size: 16px; }
-  .hours li:first-child { padding-top: 0; }
-  .hours .today { font-weight: 700; }
-  .hours .today span:first-child::after { content: "Today"; font-size: 12px; font-weight: 700; color: var(--green); background: var(--tint); padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: 2px; }
-  .hours .off { color: var(--muted); }
+  /* Hours & location */
+  .visit { background: var(--band); padding: 72px 0 80px; }
+  .visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 28px; align-items: stretch; }
+  .card { background: #fff; border-radius: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04); }
+  .hours-card { padding: 28px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .card-head h3 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  .chip { font-size: 13px; font-weight: 700; color: var(--orange); background: #fbeee6; padding: 5px 12px; border-radius: 999px; }
+  .week { list-style: none; margin: 0; padding: 0; }
+  .week li { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 8px; padding: 13px 14px; font-size: 17px; border-top: 1px solid var(--hair); }
+  .week li:first-child { border-top: 0; }
+  .week .day { font-weight: 700; }
+  .week .date { color: var(--muted); }
+  .week .time { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .week .today { background: var(--tint); border-radius: 12px; border-top-color: transparent; }
+  .week .today + li { border-top-color: transparent; }
+  .week .today .date b { font-size: 12px; color: #fff; background: var(--green); padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+  .week .today .time { color: var(--green-deep); }
+  .week .closed .day, .week .closed .time { color: #9aa29f; font-weight: 500; }
   .fine { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
-  address { font-style: normal; font-size: 17px; line-height: 1.55; margin-bottom: 16px; }
-  address strong { display: block; }
-  .plain { list-style: none; margin: 0; padding: 0; font-size: 16px; }
-  .plain li { padding: 3px 0; }
-  .plain a { color: var(--green); font-weight: 600; text-decoration: none; }
-  .plain a:hover { text-decoration: underline; }
-
+  .fine a { color: var(--green); font-weight: 600; }
+  .loc-card { overflow: hidden; display: flex; flex-direction: column; }
+  .map { display: block; width: 100%; height: 260px; border: 0; background: #e8ece9; }
+  .loc-body { padding: 24px 28px 28px; }
+  .loc-name { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  .loc-room { margin: 4px 0 0; font-size: 17px; color: var(--body); }
+  .loc-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .loc-actions .btn { height: 46px; padding: 0 22px; font-size: 15px; white-space: nowrap; }
   footer { background: var(--navy); color: rgba(255,255,255,.8); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 26px; padding-bottom: 26px; }
   footer nav { display: flex; gap: 20px; }
@@ -154,14 +158,12 @@
     .hero { grid-template-columns: minmax(0, 1fr); padding-top: 40px; padding-bottom: 44px; }
     .showcase { display: none; }
     .mobile-only { display: inline-flex; }
-    .desktop-only { display: none; }
-    .visit-grid { grid-template-columns: 1fr 1fr; }
-    .visit-grid > :first-child { grid-column: 1 / -1; }
+    .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .visit-grid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 720px) {
     .nav { display: none; }
     .burger { display: block; }
-    .items { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 20px; }
@@ -177,12 +179,21 @@
     .facts { margin-top: 24px; }
     .menu { padding: 48px 0 56px; }
     h2.section { font-size: 30px; }
-    .menu-head { margin-bottom: 24px; }
-    .segmented { width: 100%; }
-    .group-head { flex-direction: column; gap: 0; }
-    .seg { padding: 9px 11px; font-size: 14px; flex: 1 0 auto; }
-    .visit { padding: 48px 0; }
-    .visit-grid { grid-template-columns: 1fr; gap: 36px; }
+    .menu-head { margin-bottom: 22px; }
+    .cats { gap: 16px 12px; }
+    .cat-img { border-radius: 18px; aspect-ratio: 1 / 1; }
+    .cat-img img { padding: 12px 12px 34px; }
+    .range { right: 8px; bottom: 8px; font-size: 13px; padding: 4px 10px; }
+    .cat h3 { font-size: 18px; }
+    .cat p { font-size: 14px; }
+    .cat .examples { display: none; }
+    .visit { padding: 48px 0 56px; }
+    .hours-card { padding: 20px 14px; }
+    .card-head { padding: 0 6px; }
+    .week li { font-size: 16px; padding: 12px 10px; grid-template-columns: 48px 1fr auto; }
+    .map { height: 200px; }
+    .loc-body { padding: 20px; }
+    .loc-actions .btn { flex: 1 1 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -249,105 +260,61 @@
     <div class="wrap">
       <div class="menu-head">
         <div>
-          <h2 class="section" id="menu-title">Menu &amp; prices</h2>
-          <p class="section-note">From Jamba WSC’s mobile ordering menu.</p>
+          <h2 class="section" id="menu-title">Menu</h2>
+          <p class="section-note">Prices from Jamba WSC’s mobile ordering menu.</p>
         </div>
-        <div class="segmented" role="tablist" aria-label="Menu categories">
-          <button class="seg" role="tab" id="t-smoothies" aria-controls="p-smoothies">Smoothies</button>
-<button class="seg" role="tab" id="t-refreshers" aria-controls="p-refreshers">Refreshers</button>
-<button class="seg" role="tab" id="t-shots" aria-controls="p-shots">Shots</button>
-<button class="seg" role="tab" id="t-snacks" aria-controls="p-snacks">Snacks</button>
-        </div>
+        <a class="text-link" href="https://www.biteflash.com/buek">Full menu &amp; order ahead <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-        <div class="panel" id="p-smoothies" role="tabpanel" aria-labelledby="t-smoothies">
-          <div class="group">
-            <div class="group-head"><h3>Whirl’d Famous</h3><p class="group-note">Classics blended with fruit and sherbet</p></div>
-            <ul class="items">
-              <li class="item"><div class="item-top"><span class="name">Caribbean Passion</span><span class="price"><small>from</small> $6.89</span></div><span class="desc">Passion fruit juice blend, orange sherbet, strawberries, peaches</span><span class="sizes">S $6.89 <i>·</i> M $7.69 <i>·</i> L $8.09</span></li>
-              <li class="item"><div class="item-top"><span class="name">Razzmatazz</span><span class="price"><small>from</small> $6.89</span></div><span class="desc">Berry juice blend, orange sherbet, strawberries, bananas</span><span class="sizes">S $6.89 <i>·</i> M $7.69 <i>·</i> L $8.09</span></li>
-            </ul>
-          </div>
-          <div class="group">
-            <div class="group-head"><h3>Super Blends</h3><p class="group-note">Fruit, veggie and protein blends</p></div>
-            <ul class="items">
-              <li class="item"><div class="item-top"><span class="name">Apple ’n Greens</span><span class="price"><small>from</small> $7.69</span></div><span class="desc">Apple strawberry juice, kale, mangos, bananas, peaches</span><span class="sizes">S $7.69 <i>·</i> M $8.39 <i>·</i> L $8.99</span></li>
-              <li class="item"><div class="item-top"><span class="name">Peach Perfection</span><span class="price"><small>from</small> $7.69</span></div><span class="desc">Peach juice blend, mangos, peaches, strawberries</span><span class="sizes">S $7.69 <i>·</i> M $8.39 <i>·</i> L $8.99</span></li>
-              <li class="item"><div class="item-top"><span class="name">Strawberry Whirl</span><span class="price"><small>from</small> $7.69</span></div><span class="desc">Apple strawberry juice, strawberries, bananas</span><span class="sizes">S $7.69 <i>·</i> M $8.39 <i>·</i> L $8.99</span></li>
-              <li class="item"><div class="item-top"><span class="name">Açaí Super-Antioxidant</span><span class="price"><small>from</small> $7.69</span></div><span class="desc">Soymilk, açaí juice, strawberries, blueberries, raspberry sherbet</span><span class="sizes">S $7.69 <i>·</i> M $8.39 <i>·</i> L $8.99</span></li>
-              <li class="item"><div class="item-top"><span class="name">Orange-C Booster</span><span class="price"><small>from</small> $7.69</span></div><span class="desc">Orange juice, orange sherbet, peaches, bananas</span><span class="sizes">S $7.69 <i>·</i> M $8.39 <i>·</i> L $8.99</span></li>
-              <li class="item"><div class="item-top"><span class="name">Protein Berry Workout</span><span class="price"><small>from</small> $7.69</span></div><span class="desc">Soymilk, strawberries, bananas, whey or soy protein</span><span class="sizes">S $7.69 <i>·</i> M $8.39 <i>·</i> L $8.99</span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="panel" id="p-refreshers" role="tabpanel" aria-labelledby="t-refreshers">
-          <div class="group">
-            <div class="group-head"><h3>Over ice</h3><p class="group-note">Lemonade-based and lighter than a smoothie</p></div>
-            <ul class="items">
-              <li class="item"><div class="item-top"><span class="name">Electric Ice</span><span class="price"><small>from</small> $4.99</span></div><span class="desc">Dragon fruit lemonade with blue spirulina</span><span class="sizes">S $4.99 <i>·</i> M $5.29 <i>·</i> L $5.59</span></li>
-              <li class="item"><div class="item-top"><span class="name">Strawberry Lemon Twist</span><span class="price"><small>from</small> $4.99</span></div><span class="desc">Strawberry lemonade with house-made strawberry purée</span><span class="sizes">S $4.99 <i>·</i> M $5.29 <i>·</i> L $5.59</span></li>
-              <li class="item"><div class="item-top"><span class="name">Peachberry</span><span class="price"><small>from</small> $4.99</span></div><span class="desc">Peach lemonade with house-made strawberry purée</span><span class="sizes">S $4.99 <i>·</i> M $5.29 <i>·</i> L $5.59</span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="panel" id="p-shots" role="tabpanel" aria-labelledby="t-shots">
-          <div class="group">
-            <div class="group-head"><h3>Juice shots</h3><p class="group-note">A quick 2 oz hit</p></div>
-            <ul class="items">
-              <li class="item"><div class="item-top"><span class="name">Ginger Shot</span><span class="price">$4.50</span></div><span class="desc">Orange, lemon and ginger juice, cayenne</span></li>
-              <li class="item"><div class="item-top"><span class="name">Wheatgrass Shot</span><span class="price">$4.50</span></div><span class="desc">Wheatgrass, apple and lemon juice</span></li>
-              <li class="item"><div class="item-top"><span class="name">Turmeric Shot</span><span class="price">$4.50</span></div><span class="desc">Orange and lemon juice, turmeric</span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="panel" id="p-snacks" role="tabpanel" aria-labelledby="t-snacks">
-          <div class="group">
-            <div class="group-head"><h3>Snacks</h3></div>
-            <ul class="items">
-              <li class="item"><div class="item-top"><span class="name">Undercover Quinoa Crisps</span><span class="price">$8.49</span></div><span class="desc">Milk chocolate, or dark chocolate and sea salt</span></li>
-              <li class="item"><div class="item-top"><span class="name">Bare Crispy Reds Apple Chips</span><span class="price">$7.99</span></div></li>
-              <li class="item"><div class="item-top"><span class="name">Boom Chicka Pop Kettle Corn</span><span class="price">$6.59</span></div></li>
-              <li class="item"><div class="item-top"><span class="name">SkinnyPop Popcorn</span><span class="price">$4.49</span></div></li>
-              <li class="item"><div class="item-top"><span class="name">Pirate’s Booty</span><span class="price">$2.19</span></div></li>
-              <li class="item"><div class="item-top"><span class="name">Peanut butter or Nutella cup</span><span class="price">$0.50</span></div><span class="desc">Add to any baked good</span></li>
-            </ul>
-          </div>
-          <div class="group">
-            <div class="group-head"><h3>Drinks</h3></div>
-            <ul class="items">
-              <li class="item"><div class="item-top"><span class="name">Coke</span><span class="price">$2.29</span></div></li>
-              <li class="item"><div class="item-top"><span class="name">Sprite</span><span class="price">$2.29</span></div></li>
-            </ul>
-          </div>
-        </div>
-      <p class="order-note">Skip the line: <a href="https://www.biteflash.com/buek">order ahead on BiteFlash</a> and pay with Cougar Cash. Nutrition info is on <a href="https://www.jamba.com">jamba.com</a>.</p>
+      <ul class="cats">
+        <li><a class="cat" href="https://www.biteflash.com/buek" style="--cat: #f7e6ed">
+          <div class="cat-img"><img src="/jamba/img/smoothies.png" alt="" width="600" height="420" loading="lazy"><span class="range"><span class="sr-only">Price range </span>$6.89 – $8.99</span></div>
+          <div class="cat-body"><h3>Smoothies <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>8 blends, from classic to protein</p><span class="examples">Caribbean Passion · Strawberry Whirl · Protein Berry Workout</span></div>
+        </a></li>
+        <li><a class="cat" href="https://www.biteflash.com/buek" style="--cat: #fdecdc">
+          <div class="cat-img"><img src="/jamba/img/juices.png" alt="" width="667" height="593" loading="lazy"><span class="range"><span class="sr-only">Price range </span>$4.99 – $5.59</span></div>
+          <div class="cat-body"><h3>Refreshers <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Lemonades over ice</p><span class="examples">Electric Ice · Strawberry Lemon Twist · Peachberry</span></div>
+        </a></li>
+        <li><a class="cat" href="https://www.biteflash.com/buek" style="--cat: #e4f1ea">
+          <div class="cat-img"><img src="/jamba/img/shots.png" alt="" width="667" height="593" loading="lazy"><span class="range"><span class="sr-only">Price range </span>$4.50</span></div>
+          <div class="cat-body"><h3>Shots <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Fresh juice shots</p><span class="examples">Ginger · Wheatgrass · Turmeric</span></div>
+        </a></li>
+        <li><a class="cat" href="https://www.biteflash.com/buek" style="--cat: #fbf0d4">
+          <div class="cat-img"><img src="/jamba/img/snacks.png" alt="" width="386" height="330" loading="lazy" class="fill"><span class="range"><span class="sr-only">Price range </span>$2.19 – $8.49</span></div>
+          <div class="cat-body"><h3>Snacks &amp; drinks <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Snacks and cold drinks</p><span class="examples">Popcorn · Apple chips · Quinoa crisps · Coke</span></div>
+        </a></li>
+      </ul>
+      <p class="order-note">Smoothies and refreshers come in small, medium and large. Order ahead and pay with Cougar Cash.</p>
     </div>
   </section>
 
-  <section class="visit" aria-labelledby="visit-title">
+  <section class="visit" id="hours" aria-labelledby="visit-title">
     <div class="wrap">
-      <h2 class="section" id="visit-title">Visit</h2>
+      <h2 class="section" id="visit-title">Hours &amp; location</h2>
       <div class="visit-grid">
-        <div id="hours">
-          <h3>Hours this week</h3>
-          <ul class="hours">
-            <li><span>Wednesday, Dec 16</span><span>8 AM – 8 PM</span></li>
-            <li class="today"><span>Thursday, Dec 17</span><span>8 AM – 8 PM</span></li>
-            <li class="off"><span>Fri, Dec 18 – Tue, Dec 22</span><span>Closed</span></li>
+        <div class="card hours-card">
+          <div class="card-head"><h3>This week</h3><span class="chip">Winter break Dec 18–22</span></div>
+          <ul class="week">
+            <li><span class="day">Wed</span><span class="date">Dec 16</span><span class="time">8 AM – 8 PM</span></li>
+            <li class="today" aria-current="date"><span class="day">Thu</span><span class="date">Dec 17 <b>Today</b></span><span class="time">8 AM – 8 PM</span></li>
+            <li class="closed"><span class="day">Fri</span><span class="date">Dec 18</span><span class="time">Closed</span></li>
+            <li class="closed"><span class="day">Sat</span><span class="date">Dec 19</span><span class="time">Closed</span></li>
+            <li class="closed"><span class="day">Sun</span><span class="date">Dec 20</span><span class="time">Closed</span></li>
+            <li class="closed"><span class="day">Mon</span><span class="date">Dec 21</span><span class="time">Closed</span></li>
+            <li class="closed"><span class="day">Tue</span><span class="date">Dec 22</span><span class="time">Closed</span></li>
           </ul>
-          <p class="fine">Winter break. All times Mountain Time.</p>
+          <p class="fine">All times Mountain Time. Hours may change.</p>
         </div>
-        <div>
-          <h3>Location</h3>
-          <address><strong>Wilkinson Student Center</strong>Room 2047<br>Provo, Utah 84602</address>
-          <a class="text-link" href="https://goo.gl/maps/Zd9jDAS8QpRKMfpGA">Get directions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <ul class="plain">
-            <li><a href="tel:+18014223245">801-422-3245</a></li>
-            <li><a href="mailto:dining@byu.edu">dining@byu.edu</a></li>
-            <li><a href="#">Work at Jamba</a></li>
-          </ul>
+        <div class="card loc-card">
+          <iframe class="map" title="Map showing Jamba in the Wilkinson Student Center" src="https://maps.google.com/maps?q=40.2485515%2C-111.6472221&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="loc-body">
+            <h3 class="loc-name">Wilkinson Student Center</h3>
+            <p class="loc-room">Room 2047 · Provo, UT 84602</p>
+            <div class="loc-actions">
+              <a class="btn btn-green" href="https://goo.gl/maps/Zd9jDAS8QpRKMfpGA">Get directions</a>
+              <a class="btn btn-outline" href="tel:+18014223245">Call 801-422-3245</a>
+            </div>
+            <p class="fine">Questions? <a href="mailto:dining@byu.edu">dining@byu.edu</a> · <a href="#">Work at Jamba</a></p>
+          </div>
         </div>
       </div>
     </div>
@@ -362,25 +329,6 @@
 </footer>
 
 <script>
-  // Menu tabs (without JS, every category shows).
-  const tabs = [...document.querySelectorAll('.seg')];
-  const selectTab = (tab) => tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute('aria-selected', on);
-    t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-  });
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => selectTab(t));
-    t.addEventListener('keydown', (e) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!step) return;
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      selectTab(next); next.focus();
-    });
-  });
-  selectTab(tabs[0]);
-
   // Popular picks (desktop showcase).
   const picks = [
       { src: "/jamba/img/smoothies.png", w: 600, h: 420, name: "Açaí Super-Antioxidant", desc: "Açaí, strawberries, blueberries, raspberry sherbet", price: "From $7.69", blend: false },
