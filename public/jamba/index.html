@@ -143,7 +143,14 @@
   .week .closed .day, .week .closed .time { color: #9aa29f; font-weight: 500; }
   .fine { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
   .fine a { color: var(--green); font-weight: 600; }
-  .loc-card { overflow: hidden; display: flex; flex-direction: column; }
+  .loc-card { overflow: hidden; display: flex; flex-direction: column; scroll-margin: 24px; transition: box-shadow .35s ease, transform .35s ease; }
+  .loc-card:focus { outline: none; }
+  .hours-card { transition: opacity .35s ease, filter .35s ease; }
+  .loc-room strong { color: var(--ink); font-weight: 700; }
+  /* "Directions" from the top: spotlight the location over the hours */
+  .visit-grid.spotlight .hours-card { opacity: .45; filter: saturate(.6); }
+  .visit-grid.spotlight .loc-card { box-shadow: 0 0 0 3px var(--green), 0 18px 40px rgba(13,113,90,.22); transform: translateY(-4px); }
+  .visit-grid.spotlight .loc-room strong { background: #fff3b0; box-shadow: 0 0 0 4px #fff3b0; border-radius: 4px; }
   .map { display: block; width: 100%; height: 260px; border: 0; background: #e8ece9; }
   .loc-body { padding: 24px 28px 28px; }
   .loc-name { margin: 0; font-size: 22px; letter-spacing: -.01em; }
@@ -238,7 +245,7 @@
       <div class="cta">
         <a class="btn btn-green mobile-only" href="https://www.biteflash.com/buek">Order ahead</a>
         <a class="btn btn-outline" href="#menu">Menu &amp; prices</a>
-        <a class="text-link" href="https://goo.gl/maps/Zd9jDAS8QpRKMfpGA">Directions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="text-link" href="#location" data-spotlight>Directions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <ul class="facts">
         <li>2047 WSC</li><li>Cougar Cash accepted</li>
@@ -314,11 +321,11 @@
           </ul>
           <p class="fine">All times Mountain Time. Hours may change.</p>
         </div>
-        <div class="card loc-card">
+        <div class="card loc-card" id="location" tabindex="-1">
           <iframe class="map" title="Map showing Jamba in the Wilkinson Student Center" src="https://maps.google.com/maps?q=40.2485515%2C-111.6472221&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <div class="loc-body">
             <h3 class="loc-name">Wilkinson Student Center</h3>
-            <p class="loc-room">Room 2047 · Provo, UT 84602</p>
+            <p class="loc-room"><strong>Room 2047</strong> · Provo, UT 84602</p>
             <div class="loc-actions">
               <a class="btn btn-green" href="https://goo.gl/maps/Zd9jDAS8QpRKMfpGA">Get directions</a>
               <a class="btn btn-outline" href="tel:+18014223245">Call 801-422-3245</a>
@@ -370,6 +377,28 @@
     });
   });
   thumbs.forEach((t, j) => { t.setAttribute('aria-selected', j === 0); t.tabIndex = j === 0 ? 0 : -1; });
+
+  // "Directions" in the hero: bring the location card into view and spotlight it,
+  // so students see the room number before leaving for a map app.
+  const visitGrid = document.querySelector('.visit-grid');
+  const locCard = document.getElementById('location');
+  const SPOTLIGHT_MS = 3200;
+  let spotlightTimer;
+  document.querySelectorAll('[data-spotlight]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      locCard.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      // Focusing mid-scroll cancels a smooth scroll in Chrome, so move focus once it ends.
+      const focusCard = () => locCard.focus({ preventScroll: true });
+      if (reduce) focusCard();
+      else window.addEventListener('scrollend', focusCard, { once: true });
+      history.replaceState(null, '', '#location');
+      visitGrid.classList.add('spotlight');
+      clearTimeout(spotlightTimer);
+      spotlightTimer = setTimeout(() => visitGrid.classList.remove('spotlight'), SPOTLIGHT_MS);
+    });
+  });
 </script>
 </body>
 </html>
