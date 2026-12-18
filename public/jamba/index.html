@@ -104,11 +104,14 @@
   .menu-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
   h2.section { font-size: 36px; letter-spacing: -.02em; line-height: 1.1; margin: 0 0 6px; }
   .section-note { margin: 0; color: var(--muted); font-size: 15px; }
-  .cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; }
   .cat { display: block; text-decoration: none; color: var(--ink); }
-  .cat-img { position: relative; aspect-ratio: 5 / 4; border-radius: 22px; background: var(--cat); overflow: hidden; }
+  .cat-img { position: relative; aspect-ratio: 3 / 2; border-radius: 22px; background: var(--cat); overflow: hidden; }
   .cat-img img { width: 100%; height: 100%; object-fit: contain; padding: 18px 18px 30px; transition: transform .45s var(--ease); }
   .cat-img img.fill { object-fit: cover; padding: 0; }
+  .cat-img img.blend { mix-blend-mode: multiply; }
+  .cat-static:hover .cat-img img { transform: none; }
+  .range.instore { color: var(--muted); font-weight: 700; }
   .cat:hover .cat-img img { transform: scale(1.05); }
   .range { position: absolute; right: 12px; bottom: 12px; background: #fff; color: var(--ink); font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.08); font-variant-numeric: tabular-nums; }
   .cat-body { padding: 14px 4px 0; }
@@ -250,7 +253,7 @@
         <span class="show-price" id="show-price">From $7.69</span>
       </div>
       <div class="show-bottom">
-        <div class="thumbs" role="tablist" aria-label="Choose a popular item"><button class="thumb" type="button" role="tab" aria-label="Açaí Super-Antioxidant" data-i="0"><img src="/jamba/img/smoothies.png" alt="" width="600" height="420" class=""></button><button class="thumb" type="button" role="tab" aria-label="Strawberry Whirl" data-i="1"><img src="/jamba/img/strawberry-whirl.webp" alt="" width="640" height="468" class="blend"></button><button class="thumb" type="button" role="tab" aria-label="Orange-C Booster" data-i="2"><img src="/jamba/img/juices.png" alt="" width="667" height="593" class=""></button><button class="thumb" type="button" role="tab" aria-label="Wheatgrass Shot" data-i="3"><img src="/jamba/img/shots.png" alt="" width="667" height="593" class=""></button></div>
+        <div class="thumbs" role="tablist" aria-label="Choose a popular item"><button class="thumb" type="button" role="tab" aria-label="Açaí Super-Antioxidant" data-i="0"><img src="/jamba/img/smoothies.png" alt="" width="600" height="420" class=""></button><button class="thumb" type="button" role="tab" aria-label="Strawberry Whirl" data-i="1"><img src="/jamba/img/strawberry-whirl.webp" alt="" width="640" height="468" class="blend"></button><button class="thumb" type="button" role="tab" aria-label="Wheatgrass Shot" data-i="2"><img src="/jamba/img/shots.png" alt="" width="667" height="593" class=""></button></div>
         <a class="btn btn-green" href="https://www.biteflash.com/buek">Order now</a>
       </div>
     </aside>
@@ -270,8 +273,16 @@
           <div class="cat-img"><img src="/jamba/img/smoothies.png" alt="" width="600" height="420" loading="lazy"><span class="range"><span class="sr-only">Price range </span>$6.89 – $8.99</span></div>
           <div class="cat-body"><h3>Smoothies <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>8 blends, from classic to protein</p><span class="examples">Caribbean Passion · Strawberry Whirl · Protein Berry Workout</span></div>
         </a></li>
-        <li><a class="cat" href="https://www.biteflash.com/buek" style="--cat: #fdecdc">
-          <div class="cat-img"><img src="/jamba/img/juices.png" alt="" width="667" height="593" loading="lazy"><span class="range"><span class="sr-only">Price range </span>$4.99 – $5.59</span></div>
+        <li><div class="cat cat-static" style="--cat: #efe7f4">
+          <div class="cat-img"><img src="/jamba/img/bowls.png" alt="" width="667" height="593" loading="lazy"><span class="range instore">In store</span></div>
+          <div class="cat-body"><h3>Energy Bowls</h3><p>Açaí and fruit bowls topped with granola</p><span class="examples">Not on the online menu. Order at the counter.</span></div>
+        </div></li>
+        <li><div class="cat cat-static" style="--cat: #fdecdc">
+          <div class="cat-img"><img src="/jamba/img/juices.png" alt="" width="667" height="593" loading="lazy"><span class="range instore">In store</span></div>
+          <div class="cat-body"><h3>Juices</h3><p>Fresh-squeezed juice</p><span class="examples">Not on the online menu. Order at the counter.</span></div>
+        </div></li>
+        <li><a class="cat" href="https://www.biteflash.com/buek" style="--cat: #fde8e6">
+          <div class="cat-img"><img src="/jamba/img/strawberry-whirl.webp" alt="" width="640" height="468" loading="lazy" class="blend"><span class="range"><span class="sr-only">Price range </span>$4.99 – $5.59</span></div>
           <div class="cat-body"><h3>Refreshers <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Lemonades over ice</p><span class="examples">Electric Ice · Strawberry Lemon Twist · Peachberry</span></div>
         </a></li>
         <li><a class="cat" href="https://www.biteflash.com/buek" style="--cat: #e4f1ea">
@@ -283,7 +294,7 @@
           <div class="cat-body"><h3>Snacks &amp; drinks <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Snacks and cold drinks</p><span class="examples">Popcorn · Apple chips · Quinoa crisps · Coke</span></div>
         </a></li>
       </ul>
-      <p class="order-note">Smoothies and refreshers come in small, medium and large. Order ahead and pay with Cougar Cash.</p>
+      <p class="order-note">Smoothies and refreshers come in small, medium and large. Energy bowls and juices aren’t on the online menu, so order those at the counter.</p>
     </div>
   </section>
 
@@ -333,7 +344,6 @@
   const picks = [
       { src: "/jamba/img/smoothies.png", w: 600, h: 420, name: "Açaí Super-Antioxidant", desc: "Açaí, strawberries, blueberries, raspberry sherbet", price: "From $7.69", blend: false },
       { src: "/jamba/img/strawberry-whirl.webp", w: 640, h: 468, name: "Strawberry Whirl", desc: "Strawberries, bananas, apple strawberry juice", price: "From $7.69", blend: true },
-      { src: "/jamba/img/juices.png", w: 667, h: 593, name: "Orange-C Booster", desc: "Orange juice, orange sherbet, peaches, bananas", price: "From $7.69", blend: false },
       { src: "/jamba/img/shots.png", w: 667, h: 593, name: "Wheatgrass Shot", desc: "Wheatgrass, apple and lemon juice", price: "$4.50", blend: false }
   ];
   const img = document.getElementById('show-img');
