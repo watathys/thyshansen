@@ -49,23 +49,41 @@
   .nav-panel { position: absolute; left: 0; right: 0; top: 60px; background: var(--navy); border-top: 1px solid rgba(255,255,255,.2); padding: 8px 18px 16px; z-index: 5; }
   .nav-panel a { display: block; color: #fff; text-decoration: none; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
 
-  /* Banner */
-  .banner { width: 100%; height: clamp(110px, 20vw, 260px); object-fit: cover; object-position: 30% 50%; border-bottom: 1px solid var(--line); }
-
-  /* Today bar */
-  .today { border-bottom: 1px solid var(--line); }
-  .today .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 22px; padding-bottom: 22px; flex-wrap: wrap; }
+  /* Hero: banner + status on the left, popular picks on the right */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; padding-top: 24px; padding-bottom: 8px; }
+  .banner { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+  .status-block { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 20px 0; }
   .status { margin: 0; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
   .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #1f9d55; flex: none; }
   .status-sub { margin: 2px 0 0 20px; color: var(--gray); font-size: 15px; }
   .actions { display: flex; gap: 10px; }
-  .btn { display: inline-block; padding: 11px 20px; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--green); }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--green); text-align: center; }
   .btn-solid { background: var(--green); color: #fff; }
   .btn-solid:hover { background: var(--green-dark); border-color: var(--green-dark); }
   .btn-line { color: var(--green); background: #fff; }
   .btn-line:hover { background: #eef6f3; }
-  .notice { background: var(--notice); font-size: 15px; }
-  .notice .wrap { padding-top: 12px; padding-bottom: 12px; }
+
+  .hero > * { min-width: 0; }
+  .featured { border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .featured-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .featured-head h2 { font-size: 17px; margin: 0; }
+  .arrows { display: flex; gap: 6px; }
+  .arrow { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+  .arrow:hover { border-color: #a9a9a4; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; }
+  .slide img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+  .slide-text { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; }
+  .slide h3 { margin: 0; font-size: 17px; }
+  .slide .price { font-weight: 700; white-space: nowrap; }
+  .slide p { margin: 2px 0 0; color: var(--gray); font-size: 14px; }
+  .dots { display: flex; justify-content: center; gap: 6px; margin: 12px 0 14px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: #d2d2cd; cursor: pointer; }
+  .dot[aria-current="true"] { background: var(--green); }
+  .btn-block { display: block; width: 100%; }
+
+  .notice { background: var(--notice); font-size: 15px; padding: 12px 16px; border-radius: 6px; margin: 0; }
   .notice a { color: var(--ink); font-weight: 600; }
 
   /* Sections */
@@ -74,16 +92,23 @@
   .lead { color: var(--gray); margin: 0 0 28px; max-width: 620px; }
 
   /* Menu */
-  .menu-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .menu-card { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; transition: border-color .15s; }
-  .menu-card:hover { border-color: #a9a9a4; }
-  .menu-card:hover img { transform: scale(1.03); }
-  .menu-card .photo { aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
-  .menu-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
-  .menu-card .text { padding: 14px 16px 16px; border-top: 1px solid var(--line); }
-  .menu-card h3 { margin: 0; font-size: 18px; }
-  .menu-card p { margin: 2px 0 0; color: var(--gray); font-size: 14px; }
-  .menu-more { margin: 24px 0 0; font-size: 15px; }
+  .tabs { display: flex; gap: 28px; border-bottom: 1px solid var(--line); margin-bottom: 28px; overflow-x: auto; scrollbar-width: none; }
+  .tab { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 10px 0; font: inherit; font-weight: 600; color: var(--gray); cursor: pointer; white-space: nowrap; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--green); }
+  .panel { max-width: 760px; }
+  .panel[hidden] { display: none; }
+  .group { font-size: 17px; margin: 32px 0 2px; }
+  .group:first-child { margin-top: 0; }
+  .group-note { color: var(--gray); font-size: 14px; margin: 0 0 6px; }
+  .prices { width: 100%; border-collapse: collapse; }
+  .prices th, .prices td { text-align: left; vertical-align: top; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .prices thead th { padding: 6px 0; font-size: 13px; font-weight: 600; color: var(--gray); }
+  .prices .p { text-align: right; width: 84px; padding-left: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .prices tbody .p { font-weight: 600; }
+  .item { display: block; font-weight: 600; }
+  .desc { display: block; color: var(--gray); font-size: 14px; margin-top: 1px; padding-right: 16px; }
+  .menu-more { margin: 28px 0 0; font-size: 15px; color: var(--gray); }
 
   /* Hours + visit */
   .band { background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -111,7 +136,7 @@
     .nav { display: none; }
     .nav-toggle { display: block; }
     .two-col { grid-template-columns: 1fr; gap: 40px; }
-    .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .hero { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 18px; }
@@ -123,15 +148,12 @@
     .actions .btn { flex: 1; text-align: center; }
     section { padding: 40px 0; }
     h2 { font-size: 24px; }
-    .menu-card .text { padding: 10px 12px 12px; }
-    .menu-card h3 { font-size: 16px; }
-    .menu-card p { font-size: 13px; }
+    .tabs { gap: 22px; }
+    .prices .p { width: 66px; padding-left: 8px; font-size: 15px; }
+    .desc { font-size: 13px; padding-right: 10px; }
     .site-footer a { margin: 0 16px 0 0; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .menu-card img { transition: none; }
-    .menu-card:hover img { transform: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -165,49 +187,152 @@
 
 <main>
   <h1 class="sr-only">Jamba at the Wilkinson Student Center</h1>
-  <img class="banner" src="/jamba/img/banner.svg" alt="Jamba: smoothies, juices, bowls" width="1800" height="400">
-
-  <div class="today">
-    <div class="wrap">
-      <div>
-        <p class="status">Open today, 8 AM – 8 PM</p>
-        <p class="status-sub">Thursday, December 17 · 2047 Wilkinson Student Center</p>
+  <div class="wrap hero">
+    <div>
+      <img class="banner" src="/jamba/img/banner.svg" alt="Jamba: smoothies, juices, bowls" width="1800" height="400">
+      <div class="status-block">
+        <div>
+          <p class="status">Open today, 8 AM – 8 PM</p>
+          <p class="status-sub">Thursday, December 17 · 2047 Wilkinson Student Center</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-line" href="#menu">Full menu</a>
+          <a class="btn btn-line" href="https://goo.gl/maps/Zd9jDAS8QpRKMfpGA">Directions</a>
+        </div>
       </div>
-      <div class="actions">
-        <a class="btn btn-solid" href="#menu">View menu</a>
-        <a class="btn btn-line" href="https://goo.gl/maps/Zd9jDAS8QpRKMfpGA">Directions</a>
-      </div>
+      <p class="notice"><strong>Closed December 18–22 for winter break.</strong> <a href="#hours">See this week's hours</a></p>
     </div>
-  </div>
-  <div class="notice">
-    <div class="wrap"><strong>Closed December 18–22 for winter break.</strong> <a href="#hours">See this week's hours</a></div>
+
+    <aside class="featured" aria-labelledby="featured-title">
+      <div class="featured-head">
+        <h2 id="featured-title">Popular picks</h2>
+        <div class="arrows">
+          <button class="arrow" type="button" data-step="-1" aria-label="Previous item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="arrow" type="button" data-step="1" aria-label="Next item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="track" id="track" tabindex="0" aria-label="Popular items, swipe or use the arrows">
+          <article class="slide" aria-label="1 of 4: Strawberry Whirl">
+            <img src="/jamba/img/strawberry-whirl.webp" alt="Strawberry Whirl" width="640" height="468">
+            <div class="slide-text"><h3>Strawberry Whirl</h3><span class="price">From $7.69</span></div>
+            <p>Strawberries, bananas, apple strawberry juice</p>
+          </article>
+          <article class="slide" aria-label="2 of 4: Açaí Super-Antioxidant">
+            <img src="/jamba/img/smoothies.png" alt="Açaí Super-Antioxidant" width="600" height="420" loading="lazy">
+            <div class="slide-text"><h3>Açaí Super-Antioxidant</h3><span class="price">From $7.69</span></div>
+            <p>Açaí, strawberries, blueberries, raspberry sherbet</p>
+          </article>
+          <article class="slide" aria-label="3 of 4: Orange-C Booster">
+            <img src="/jamba/img/juices.png" alt="Orange-C Booster" width="667" height="593" loading="lazy">
+            <div class="slide-text"><h3>Orange-C Booster</h3><span class="price">From $7.69</span></div>
+            <p>Orange juice, orange sherbet, peaches, bananas</p>
+          </article>
+          <article class="slide" aria-label="4 of 4: Wheatgrass Shot">
+            <img src="/jamba/img/shots.png" alt="Wheatgrass Shot" width="667" height="593" loading="lazy">
+            <div class="slide-text"><h3>Wheatgrass Shot</h3><span class="price">$4.50</span></div>
+            <p>Wheatgrass, apple and lemon juice</p>
+          </article>
+      </div>
+      <div class="dots"><button class="dot" type="button" aria-label="Show item 1"></button><button class="dot" type="button" aria-label="Show item 2"></button><button class="dot" type="button" aria-label="Show item 3"></button><button class="dot" type="button" aria-label="Show item 4"></button></div>
+      <a class="btn btn-solid btn-block" href="https://www.biteflash.com/buek">Order now</a>
+    </aside>
   </div>
 
   <section id="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <h2 id="menu-title">Menu</h2>
-      <p class="lead">Smoothies, bowls, fresh juice and shots, made to order.</p>
-      <ul class="menu-grid">
-        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
-          <div class="photo"><img src="/jamba/img/smoothies.png" alt="" width="600" height="420"></div>
-          <div class="text"><h3>Smoothies</h3><p>Fruit, protein and veggie blends</p></div></a></li>
-        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
-          <div class="photo"><img src="/jamba/img/bowls.png" alt="" width="667" height="593"></div>
-          <div class="text"><h3>Energy Bowls</h3><p>Açaí and fruit bowls with granola</p></div></a></li>
-        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
-          <div class="photo"><img src="/jamba/img/juices.png" alt="" width="667" height="593"></div>
-          <div class="text"><h3>Juices</h3><p>Fresh-squeezed orange and carrot</p></div></a></li>
-        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
-          <div class="photo"><img src="/jamba/img/bites.png" alt="" width="386" height="330" loading="lazy"></div>
-          <div class="text"><h3>Tasty Bites</h3><p>Pretzels and waffles</p></div></a></li>
-        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
-          <div class="photo"><img src="/jamba/img/shots.png" alt="" width="667" height="593" loading="lazy"></div>
-          <div class="text"><h3>Shots</h3><p>Wheatgrass and ginger</p></div></a></li>
-        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
-          <div class="photo"><img src="/jamba/img/boosts.webp" alt="" width="640" height="468" loading="lazy"></div>
-          <div class="text"><h3>Boosts</h3><p>Add protein or vitamins to any drink</p></div></a></li>
-      </ul>
-      <p class="menu-more">Prices and nutrition: <a href="https://www.biteflash.com/buek#menu">full menu on BiteFlash</a></p>
+      <p class="lead">Made to order. Prices from Jamba WSC’s mobile ordering menu.</p>
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" id="t-smoothies" aria-controls="p-smoothies">Smoothies</button>
+        <button class="tab" role="tab" id="t-refreshers" aria-controls="p-refreshers">Refreshers</button>
+        <button class="tab" role="tab" id="t-shots" aria-controls="p-shots">Shots</button>
+        <button class="tab" role="tab" id="t-snacks" aria-controls="p-snacks">Snacks &amp; drinks</button>
+      </div>
+        <div class="panel" id="p-smoothies" role="tabpanel" aria-labelledby="t-smoothies">
+          <div>
+            <h3 class="group">Whirl’d Famous</h3>
+            <p class="group-note">Classic blends with fruit and sherbet</p>
+            <table class="prices">
+              <caption class="sr-only">Whirl’d Famous smoothie prices</caption>
+              <thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col" class="p">Small</th><th scope="col" class="p">Medium</th><th scope="col" class="p">Large</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="item">Caribbean Passion</span><span class="desc">Passion fruit juice blend, orange sherbet, strawberries, peaches</span></th><td class="p">$6.89</td><td class="p">$7.69</td><td class="p">$8.09</td></tr>
+                <tr><th scope="row"><span class="item">Razzmatazz</span><span class="desc">Berry juice blend, orange sherbet, strawberries, bananas</span></th><td class="p">$6.89</td><td class="p">$7.69</td><td class="p">$8.09</td></tr>
+              </tbody>
+            </table>
+            <h3 class="group">Super Blends</h3>
+            <p class="group-note">Fruit, veggie and protein blends</p>
+            <table class="prices">
+              <caption class="sr-only">Super Blends smoothie prices</caption>
+              <thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col" class="p">Small</th><th scope="col" class="p">Medium</th><th scope="col" class="p">Large</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="item">Apple ’n Greens</span><span class="desc">Apple strawberry juice, kale, mangos, bananas, peaches</span></th><td class="p">$7.69</td><td class="p">$8.39</td><td class="p">$8.99</td></tr>
+                <tr><th scope="row"><span class="item">Peach Perfection</span><span class="desc">Peach juice blend, mangos, peaches, strawberries</span></th><td class="p">$7.69</td><td class="p">$8.39</td><td class="p">$8.99</td></tr>
+                <tr><th scope="row"><span class="item">Strawberry Whirl</span><span class="desc">Apple strawberry juice, strawberries, bananas</span></th><td class="p">$7.69</td><td class="p">$8.39</td><td class="p">$8.99</td></tr>
+                <tr><th scope="row"><span class="item">Açaí Super-Antioxidant</span><span class="desc">Soymilk, açaí juice, strawberries, blueberries, raspberry sherbet</span></th><td class="p">$7.69</td><td class="p">$8.39</td><td class="p">$8.99</td></tr>
+                <tr><th scope="row"><span class="item">Orange-C Booster</span><span class="desc">Orange juice, orange sherbet, peaches, bananas</span></th><td class="p">$7.69</td><td class="p">$8.39</td><td class="p">$8.99</td></tr>
+                <tr><th scope="row"><span class="item">Protein Berry Workout</span><span class="desc">Soymilk, strawberries, bananas, whey or soy protein</span></th><td class="p">$7.69</td><td class="p">$8.39</td><td class="p">$8.99</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel" id="p-refreshers" role="tabpanel" aria-labelledby="t-refreshers">
+          <div>
+            <h3 class="group">Over ice</h3>
+            <p class="group-note">Lemonade-based drinks</p>
+            <table class="prices">
+              <caption class="sr-only">Refresher prices</caption>
+              <thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col" class="p">Small</th><th scope="col" class="p">Medium</th><th scope="col" class="p">Large</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="item">Electric Ice</span><span class="desc">Dragon fruit lemonade with blue spirulina</span></th><td class="p">$4.99</td><td class="p">$5.29</td><td class="p">$5.59</td></tr>
+                <tr><th scope="row"><span class="item">Strawberry Lemon Twist</span><span class="desc">Strawberry lemonade with house-made strawberry purée</span></th><td class="p">$4.99</td><td class="p">$5.29</td><td class="p">$5.59</td></tr>
+                <tr><th scope="row"><span class="item">Peachberry</span><span class="desc">Peach lemonade with house-made strawberry purée</span></th><td class="p">$4.99</td><td class="p">$5.29</td><td class="p">$5.59</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel" id="p-shots" role="tabpanel" aria-labelledby="t-shots">
+          <div>
+            <h3 class="group">Shots</h3>
+            <p class="group-note">Fresh juice shots</p>
+            <table class="prices">
+              <caption class="sr-only">Shot prices</caption>
+              <thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col" class="p">Price</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="item">Ginger Shot</span><span class="desc">Orange, lemon and ginger juice, cayenne</span></th><td class="p">$4.50</td></tr>
+                <tr><th scope="row"><span class="item">Wheatgrass Shot</span><span class="desc">Wheatgrass, apple and lemon juice</span></th><td class="p">$4.50</td></tr>
+                <tr><th scope="row"><span class="item">Turmeric Shot</span><span class="desc">Orange and lemon juice, turmeric</span></th><td class="p">$4.50</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel" id="p-snacks" role="tabpanel" aria-labelledby="t-snacks">
+          <div>
+            <h3 class="group">Snacks</h3>
+            <table class="prices">
+              <caption class="sr-only">Snack prices</caption>
+              <thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col" class="p">Price</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="item">Undercover Quinoa Crisps</span><span class="desc">Milk chocolate, or dark chocolate and sea salt</span></th><td class="p">$8.49</td></tr>
+                <tr><th scope="row"><span class="item">Bare Crispy Reds Apple Chips</span></th><td class="p">$7.99</td></tr>
+                <tr><th scope="row"><span class="item">Boom Chicka Pop Kettle Corn</span></th><td class="p">$6.59</td></tr>
+                <tr><th scope="row"><span class="item">SkinnyPop Original Popcorn</span></th><td class="p">$4.49</td></tr>
+                <tr><th scope="row"><span class="item">Pirate’s Booty</span></th><td class="p">$2.19</td></tr>
+                <tr><th scope="row"><span class="item">Peanut butter or Nutella cup</span><span class="desc">Add to any baked good</span></th><td class="p">$0.50</td></tr>
+              </tbody>
+            </table>
+            <h3 class="group">Drinks</h3>
+            <table class="prices">
+              <caption class="sr-only">Drink prices</caption>
+              <thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col" class="p">Price</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="item">Coke</span></th><td class="p">$2.29</td></tr>
+                <tr><th scope="row"><span class="item">Sprite</span></th><td class="p">$2.29</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <p class="menu-more">Skip the line: <a href="https://www.biteflash.com/buek">order ahead on BiteFlash</a> (Cougar Cash accepted). Nutrition info is on <a href="https://www.jamba.com">jamba.com</a>.</p>
     </div>
   </section>
 
@@ -245,5 +370,42 @@
   </div>
 </footer>
 
+<script>
+  // Menu tabs: without JS every category shows, stacked.
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = (tab) => tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+  select(tabs[0]);
+
+  // Popular picks carousel: native swipe/scroll-snap, arrows and dots on top.
+  const track = document.getElementById('track');
+  const slides = [...track.children];
+  const dots = [...document.querySelectorAll('.dot')];
+  const current = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = (i) => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth });
+  const sync = () => dots.forEach((d, i) => d.setAttribute('aria-current', i === current()));
+  document.querySelectorAll('.arrow').forEach((b) => b.addEventListener('click', () => go(current() + Number(b.dataset.step))));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  track.addEventListener('scroll', () => requestAnimationFrame(sync));
+  track.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); go(current() + step); }
+  });
+  sync();
+</script>
 </body>
 </html>
