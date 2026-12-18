@@ -29,8 +29,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-
-  
+  // Standalone static prototypes in /public, served at a clean URL.
+  async rewrites() {
+    return [{ source: "/jamba", destination: "/jamba/index.html" }];
+  },
 };
 
 export default nextConfig;

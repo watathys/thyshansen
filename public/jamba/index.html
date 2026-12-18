@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jamba | BYU Dining redesign concept by Thys Hansen</title>
+<meta name="description" content="A redesign concept for the BYU Dining Jamba location page, by Thys Hansen.">
+<style>
+  :root {
+    --navy: #002e5d;
+    --green: #0d715a;
+    --green-dark: #00514d;
+    --ink: #1b1b1b;
+    --gray: #5c5c5c;
+    --line: #e3e3e0;
+    --band: #f6f5f2;
+    --notice: #fdf3cf;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); color: var(--ink); background: #fff; line-height: 1.5; font-size: 16px; }
+  a { color: var(--green); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #4a90e2; outline-offset: 2px; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Concept notice */
+  .concept { background: #f1f1ef; color: var(--gray); font-size: 13px; }
+  .concept .wrap { display: flex; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+  .concept a { color: var(--ink); }
+
+  /* Header */
+  .site-header { background: var(--navy); color: #fff; }
+  .site-header .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: .04em; color: #fff; text-decoration: none; padding-right: 20px; border-right: 1px solid rgba(255,255,255,.4); }
+  .site-name { color: #fff; text-decoration: none; line-height: 1.2; }
+  .site-name small { display: block; font-size: 12px; opacity: .8; }
+  .site-name span { font-size: 17px; font-weight: 600; }
+  .nav { margin-left: auto; display: flex; gap: 24px; font-size: 14px; }
+  .nav a { color: #fff; text-decoration: none; }
+  .nav a:hover { text-decoration: underline; }
+  .nav-toggle { display: none; margin-left: auto; }
+  .nav-toggle summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.5); border-radius: 4px; }
+  .nav-toggle summary::-webkit-details-marker { display: none; }
+  .site-header { position: relative; }
+  .nav-panel { position: absolute; left: 0; right: 0; top: 60px; background: var(--navy); border-top: 1px solid rgba(255,255,255,.2); padding: 8px 18px 16px; z-index: 5; }
+  .nav-panel a { display: block; color: #fff; text-decoration: none; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+
+  /* Banner */
+  .banner { width: 100%; height: clamp(110px, 20vw, 260px); object-fit: cover; object-position: 30% 50%; border-bottom: 1px solid var(--line); }
+
+  /* Today bar */
+  .today { border-bottom: 1px solid var(--line); }
+  .today .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 22px; padding-bottom: 22px; flex-wrap: wrap; }
+  .status { margin: 0; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #1f9d55; flex: none; }
+  .status-sub { margin: 2px 0 0 20px; color: var(--gray); font-size: 15px; }
+  .actions { display: flex; gap: 10px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--green); }
+  .btn-solid { background: var(--green); color: #fff; }
+  .btn-solid:hover { background: var(--green-dark); border-color: var(--green-dark); }
+  .btn-line { color: var(--green); background: #fff; }
+  .btn-line:hover { background: #eef6f3; }
+  .notice { background: var(--notice); font-size: 15px; }
+  .notice .wrap { padding-top: 12px; padding-bottom: 12px; }
+  .notice a { color: var(--ink); font-weight: 600; }
+
+  /* Sections */
+  section { padding: 56px 0; }
+  h2 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .lead { color: var(--gray); margin: 0 0 28px; max-width: 620px; }
+
+  /* Menu */
+  .menu-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .menu-card { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; transition: border-color .15s; }
+  .menu-card:hover { border-color: #a9a9a4; }
+  .menu-card:hover img { transform: scale(1.03); }
+  .menu-card .photo { aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
+  .menu-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+  .menu-card .text { padding: 14px 16px 16px; border-top: 1px solid var(--line); }
+  .menu-card h3 { margin: 0; font-size: 18px; }
+  .menu-card p { margin: 2px 0 0; color: var(--gray); font-size: 14px; }
+  .menu-more { margin: 24px 0 0; font-size: 15px; }
+
+  /* Hours + visit */
+  .band { background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .hours { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .hours th, .hours td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 400; vertical-align: top; }
+  .hours td { text-align: right; }
+  .hours .is-today th, .hours .is-today td { font-weight: 700; }
+  .hours .is-today th span { font-weight: 400; color: var(--green); font-size: 14px; margin-left: 6px; }
+  .hours .closed td, .hours .closed th small { color: var(--gray); }
+  .hours small { display: block; font-size: 14px; }
+  .fine { color: var(--gray); font-size: 14px; margin: 14px 0 0; }
+  address { font-style: normal; font-size: 17px; margin-bottom: 20px; }
+  address strong { display: block; }
+  .contact { list-style: none; margin: 20px 0 0; padding: 0; font-size: 15px; }
+  .contact li { padding: 4px 0; }
+
+  /* Footer */
+  .site-footer { background: var(--navy); color: rgba(255,255,255,.85); font-size: 14px; }
+  .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 28px; padding-bottom: 28px; }
+  .site-footer a { color: #fff; text-decoration: none; margin-left: 20px; }
+  .site-footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .nav { display: none; }
+    .nav-toggle { display: block; }
+    .two-col { grid-template-columns: 1fr; gap: 40px; }
+    .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    .concept .wrap { flex-direction: column; gap: 2px; }
+    .logo { font-size: 19px; padding-right: 14px; }
+    .site-header .wrap { gap: 14px; }
+    .status { font-size: 20px; }
+    .actions { width: 100%; }
+    .actions .btn { flex: 1; text-align: center; }
+    section { padding: 40px 0; }
+    h2 { font-size: 24px; }
+    .menu-card .text { padding: 10px 12px 12px; }
+    .menu-card h3 { font-size: 16px; }
+    .menu-card p { font-size: 13px; }
+    .site-footer a { margin: 0 16px 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-card img { transition: none; }
+    .menu-card:hover img { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="concept" role="note">
+  <div class="wrap">
+    <span>Redesign concept by <a href="https://thyshansen.com">Thys Hansen</a>. Not the official BYU Dining site.</span>
+    <a href="https://dining.byu.edu/retail-locations/jamba">See the current page</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="BYU home">BYU</a>
+    <a class="site-name" href="#"><small>Dining Services</small><span>Jamba</span></a>
+    <nav class="nav" aria-label="Dining Services">
+      <a href="#">Dining Locations</a>
+      <a href="#">Meal Plans</a>
+      <a href="#">Nutrition</a>
+      <a href="#">Catering</a>
+      <a href="#">Employment</a>
+    </nav>
+    <details class="nav-toggle">
+      <summary aria-label="Site navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="nav-panel" aria-label="Dining Services (mobile)">
+        <a href="#">Dining Locations</a><a href="#">Meal Plans</a><a href="#">Nutrition</a><a href="#">Catering</a><a href="#">Employment</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <h1 class="sr-only">Jamba at the Wilkinson Student Center</h1>
+  <img class="banner" src="/jamba/img/banner.svg" alt="Jamba: smoothies, juices, bowls" width="1800" height="400">
+
+  <div class="today">
+    <div class="wrap">
+      <div>
+        <p class="status">Open today, 8 AM – 8 PM</p>
+        <p class="status-sub">Thursday, December 17 · 2047 Wilkinson Student Center</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-solid" href="#menu">View menu</a>
+        <a class="btn btn-line" href="https://goo.gl/maps/Zd9jDAS8QpRKMfpGA">Directions</a>
+      </div>
+    </div>
+  </div>
+  <div class="notice">
+    <div class="wrap"><strong>Closed December 18–22 for winter break.</strong> <a href="#hours">See this week's hours</a></div>
+  </div>
+
+  <section id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <h2 id="menu-title">Menu</h2>
+      <p class="lead">Smoothies, bowls, fresh juice and shots, made to order.</p>
+      <ul class="menu-grid">
+        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
+          <div class="photo"><img src="/jamba/img/smoothies.png" alt="" width="600" height="420"></div>
+          <div class="text"><h3>Smoothies</h3><p>Fruit, protein and veggie blends</p></div></a></li>
+        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
+          <div class="photo"><img src="/jamba/img/bowls.png" alt="" width="667" height="593"></div>
+          <div class="text"><h3>Energy Bowls</h3><p>Açaí and fruit bowls with granola</p></div></a></li>
+        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
+          <div class="photo"><img src="/jamba/img/juices.png" alt="" width="667" height="593"></div>
+          <div class="text"><h3>Juices</h3><p>Fresh-squeezed orange and carrot</p></div></a></li>
+        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
+          <div class="photo"><img src="/jamba/img/bites.png" alt="" width="386" height="330" loading="lazy"></div>
+          <div class="text"><h3>Tasty Bites</h3><p>Pretzels and waffles</p></div></a></li>
+        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
+          <div class="photo"><img src="/jamba/img/shots.png" alt="" width="667" height="593" loading="lazy"></div>
+          <div class="text"><h3>Shots</h3><p>Wheatgrass and ginger</p></div></a></li>
+        <li><a class="menu-card" href="https://www.biteflash.com/buek#menu">
+          <div class="photo"><img src="/jamba/img/boosts.webp" alt="" width="640" height="468" loading="lazy"></div>
+          <div class="text"><h3>Boosts</h3><p>Add protein or vitamins to any drink</p></div></a></li>
+      </ul>
+      <p class="menu-more">Prices and nutrition: <a href="https://www.biteflash.com/buek#menu">full menu on BiteFlash</a></p>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Hours and location">
+    <div class="wrap two-col">
+      <div id="hours">
+        <h2>Hours this week</h2>
+        <table class="hours">
+          <caption class="sr-only">Jamba hours, December 16 to 22</caption>
+          <tbody>
+            <tr><th scope="row">Wednesday, Dec 16</th><td>8 AM – 8 PM</td></tr>
+            <tr class="is-today"><th scope="row">Thursday, Dec 17<span>Today</span></th><td>8 AM – 8 PM</td></tr>
+            <tr class="closed"><th scope="row">Friday, Dec 18 – Tuesday, Dec 22<small>Winter break</small></th><td>Closed</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">All times Mountain Time. Hours may change. <a href="#">More hours</a></p>
+      </div>
+      <div>
+        <h2>Location</h2>
+        <address><strong>2047 Wilkinson Student Center</strong>Brigham Young University<br>Provo, Utah 84602</address>
+        <a class="btn btn-solid" href="https://goo.gl/maps/Zd9jDAS8QpRKMfpGA">Get directions</a>
+        <ul class="contact">
+          <li>Phone: <a href="tel:+18014223245">801-422-3245</a></li>
+          <li>Email: <a href="mailto:dining@byu.edu">dining@byu.edu</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>BYU Dining Services</span>
+    <span><a href="#">Employment</a><a href="https://www.instagram.com/byudining/">Instagram</a><a href="https://www.facebook.com/BYUDiningServices/">Facebook</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
