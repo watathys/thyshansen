@@ -27,11 +27,16 @@ const nextConfig: NextConfig = {
         destination: "/projects/side-projects",
         permanent: true,
       },
+      { source: "/proposal", destination: "/proposal/new", permanent: false },
     ];
   },
   // Standalone static prototypes in /public, served at a clean URL.
   async rewrites() {
-    return [{ source: "/jamba", destination: "/jamba/index.html" }];
+    return [
+      { source: "/jamba", destination: "/jamba/index.html" },
+      { source: "/proposal/old", destination: "/proposal/old/index.html" },
+      { source: "/proposal/new", destination: "/proposal/new/index.html" },
+    ];
   },
 };
 
